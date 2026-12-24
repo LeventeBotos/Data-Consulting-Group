@@ -19,11 +19,11 @@ const WhyDcgBento = dynamic(
   () => import("@/components/WhyDcgBento").then((module) => module.WhyDcgBento),
   {
     loading: () => (
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: 4 }, (_, index) => (
+      <div className="grid grid-cols-2 gap-2 sm:gap-4 xl:grid-cols-4">
+        {Array.from({ length: 8 }, (_, index) => (
           <div
             key={index}
-            className="min-h-[220px] rounded-2xl border border-slate-200 bg-slate-50/80"
+            className="min-h-[14rem] rounded-2xl md:rounded-3xl border border-slate-200 bg-slate-50/80"
           />
         ))}
       </div>

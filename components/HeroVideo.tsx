@@ -30,7 +30,7 @@ const Hero = () => {
             id="home-hero-title"
             className="text-4xl md:text-6xl font-bold leading-tight"
           >
-            <span className="">Transform ambition into</span>
+            <span className="">Transforming ambitions into</span>
             <br />
             <span className="bg-gradient-to-r from-dcg-lightBlue to-dcg-lightGreen bg-clip-text text-transparent">
               AI-driven impact
