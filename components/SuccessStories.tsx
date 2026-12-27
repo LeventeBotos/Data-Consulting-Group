@@ -66,21 +66,21 @@ const SuccessStories = () => {
                       />
                     )}
                   </div>
-                  <span className="rounded-full bg-gradient-to-r from-dcg-lightBlue to-dcg-lightGreen px-2 py-1 text-xs font-medium text-white">
+                  <span className="text-sm text-dcg-slate">
                     {story.industry}
                   </span>
                 </CardItem>
 
                 <CardItem translateZ={100} className="relative mt-6 space-y-3">
-                  <h3 className="text-lg font-bold text-dcg-ink">
+                  <h3 className="text-xl font-medium text-dcg-ink">
                     {story.company}
                   </h3>
-                  <p className="text-sm text-dcg-slate">{story.result}</p>
+                  <p className="text-base text-dcg-slate">{story.result}</p>
                 </CardItem>
 
                 <CardItem
                   translateZ={50}
-                  className="relative mt-4 text-sm font-semibold text-dcg-ink"
+                  className="relative mt-4 text-base font-medium text-dcg-ink"
                 >
                   {story.impact}
                 </CardItem>

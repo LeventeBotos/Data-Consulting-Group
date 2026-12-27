@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site";
 
 const title = "Projects & Case Studies | Data Consulting Group";
 const description =
-  "Explore featured solutions and projects—from digital twins to retail AI—delivered with strategy, implementation, and adoption support.";
+  "Explore featured solutions and projects, from digital twins to retail AI, delivered with strategy, implementation, and adoption support.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

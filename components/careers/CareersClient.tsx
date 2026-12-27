@@ -231,14 +231,13 @@ export default function CareersClient({
     }
   };
 
-  const inputClassName = "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm transition focus:border-dcg-lightBlue focus:outline-none focus:ring-2 focus:ring-dcg-lightBlue/25";
+  const inputClassName = "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-dcg-ink shadow-sm transition focus:border-dcg-lightBlue focus:outline-none focus:ring-2 focus:ring-dcg-lightBlue/25";
 
   return (
     <div className="flex flex-col bg-white">
       <SubpageHero
-        eyebrow="Careers"
-        title="Build the AI-first future with DCG."
-        emphasis="AI-first"
+        context="Careers"
+        title="Build the AI-first future with DCG"
         description="We are a consulting team focused on AI, ML, cloud solutions, and data platforms. Join us if you want to ship meaningful work, mentor clients, and shape how enterprises use data and AI every day."
         actions={[
           {
@@ -251,11 +250,8 @@ export default function CareersClient({
 
       <section className="dcg-section space-y-6 py-12 md:py-16">
         <div className="max-w-3xl space-y-3">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-dcg-lightGreen">
+          <h2 className="text-3xl md:text-4xl leading-tight font-medium text-dcg-ink">
             Open roles
-          </p>
-          <h2 className="text-3xl font-bold text-dcg-ink md:text-4xl">
-            Choose one category, then browse
           </h2>
           <p className="text-dcg-slate">
             Start by choosing AI, Cloud, or Data. Then review the open roles in
@@ -279,8 +275,8 @@ export default function CareersClient({
                       text={roleCategoryMeta[category].label}
                       className="h-full w-full rounded-3xl"
                     />
-                    <div className="absolute bottom-4 w-full text-slate-700/80">
-                      <p className="mx-auto px-1 text-sm font-semibold ">
+                    <div className="absolute bottom-4 w-full text-dcg-slate">
+                      <p className="text-base mx-auto px-1 font-medium">
                         {roleCountByCategory[category]} open role
                         {roleCountByCategory[category] !== 1 ? "s" : ""}
                       </p>
@@ -291,11 +287,11 @@ export default function CareersClient({
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="sticky top-20 z-20 space-y-4 rounded-2xl border border-slate-200 bg-white/90 p-4 backdrop-blur">
+              <div className="sticky top-20 z-20 space-y-4 rounded-lg border bg-white p-4">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-sm text-slate-600">
+                  <p className="text-base text-dcg-slate">
                     Selected category:{" "}
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-medium text-dcg-ink">
                       {roleCategoryMeta[activeCategory].label}
                     </span>
                   </p>
@@ -303,7 +299,7 @@ export default function CareersClient({
                     type="button"
                     onClick={() => setActiveCategory(null)}
                     aria-label="Change role category"
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-500 hover:text-slate-900"
+                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-dcg-slate transition hover:border-slate-500 hover:text-dcg-ink"
                   >
                     Change category
                   </button>
@@ -311,34 +307,30 @@ export default function CareersClient({
               </div>
 
               <div className="flex items-center justify-between px-1">
-                <p className="text-sm text-slate-600">
+                <p className="text-base text-dcg-slate">
                   Showing{" "}
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-medium text-dcg-ink">
                     {filteredRoles.length}
                   </span>{" "}
                   of {roleCountByCategory[activeCategory]}{" "}
-                  {roleCategoryMeta[activeCategory].label.toLowerCase()} roles
-                </p>
-                <p className="text-xs uppercase tracking-[0.18em] text-slate-500">
-                  Open positions
+                  {roleCategoryMeta[activeCategory].label} roles
                 </p>
               </div>
 
               {filteredRoles.length > 0 ? (
-                <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                  {filteredRoles.map((role, index) => (
+                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  {filteredRoles.map((role) => (
                     <RoleCard
                       key={role.id}
                       role={role}
-                      index={index}
                       onApply={openApplyPopup}
                       detailsHref={`/careers/${role.id}`}
                     />
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-                  <p className="text-sm text-slate-600">
+                <div className="rounded-lg border border-dashed bg-white p-8 text-center">
+                  <p className="text-base text-dcg-slate">
                     No open roles found in this category right now.
                   </p>
                 </div>
@@ -368,19 +360,16 @@ export default function CareersClient({
               type="button"
               onClick={() => setIsApplyOpen(false)}
               aria-label="Close application form"
-              className="absolute right-4 top-4 rounded-full border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:border-slate-400 hover:text-slate-900"
+              className="absolute right-4 top-4 rounded-full border border-slate-200 px-2.5 py-1 text-sm font-medium text-dcg-slate transition hover:border-slate-400 hover:text-dcg-ink"
             >
               Close
             </button>
 
             <div className="space-y-2 pr-20">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-dcg-lightBlue">
-                Role application
-              </p>
-              <h3 id={dialogTitleId} className="text-2xl font-bold text-dcg-ink">
+              <h3 id={dialogTitleId} className="text-xl font-medium text-dcg-ink">
                 Apply in a few minutes
               </h3>
-              <p id={dialogDescriptionId} className="text-sm text-slate-600">
+              <p id={dialogDescriptionId} className="text-base text-dcg-slate">
                 We review every application manually and typically respond within
                 5 business days.
               </p>
@@ -401,7 +390,7 @@ export default function CareersClient({
                 disabled={applicationState === "submitting"}
                 className="space-y-4"
               >
-                <label className="space-y-2 text-sm font-medium text-slate-700">
+                <label className="space-y-2 text-sm font-medium text-dcg-slate">
                   Role
                   <select
                     required
@@ -422,7 +411,7 @@ export default function CareersClient({
                 </label>
 
                 <div className="grid gap-4 md:grid-cols-2">
-                  <label className="space-y-2 text-sm font-medium text-slate-700">
+                  <label className="space-y-2 text-sm font-medium text-dcg-slate">
                     Full name
                     <input
                       required
@@ -433,7 +422,7 @@ export default function CareersClient({
                       placeholder="Your full name"
                     />
                   </label>
-                  <label className="space-y-2 text-sm font-medium text-slate-700">
+                  <label className="space-y-2 text-sm font-medium text-dcg-slate">
                     Email
                     <input
                       required
@@ -448,7 +437,7 @@ export default function CareersClient({
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
-                  <label className="space-y-2 text-sm font-medium text-slate-700">
+                  <label className="space-y-2 text-sm font-medium text-dcg-slate">
                     Current location
                     <input
                       required
@@ -459,7 +448,7 @@ export default function CareersClient({
                       placeholder="City, Country"
                     />
                   </label>
-                  <label className="space-y-2 text-sm font-medium text-slate-700">
+                  <label className="space-y-2 text-sm font-medium text-dcg-slate">
                     Experience
                     <select
                       required
@@ -480,7 +469,7 @@ export default function CareersClient({
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
-                  <label className="space-y-2 text-sm font-medium text-slate-700">
+                  <label className="space-y-2 text-sm font-medium text-dcg-slate">
                     LinkedIn (optional)
                     <input
                       type="url"
@@ -491,7 +480,7 @@ export default function CareersClient({
                       placeholder="https://linkedin.com/in/your-name"
                     />
                   </label>
-                  <label className="space-y-2 text-sm font-medium text-slate-700">
+                  <label className="space-y-2 text-sm font-medium text-dcg-slate">
                     Portfolio / GitHub (optional)
                     <input
                       type="url"
@@ -505,7 +494,7 @@ export default function CareersClient({
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
-                  <label className="space-y-2 text-sm font-medium text-slate-700">
+                  <label className="space-y-2 text-sm font-medium text-dcg-slate">
                     CV link (optional if you upload a file)
                     <input
                       type="url"
@@ -516,7 +505,7 @@ export default function CareersClient({
                       placeholder="Drive, Dropbox, Notion, etc."
                     />
                   </label>
-                  <label className="space-y-2 text-sm font-medium text-slate-700">
+                  <label className="space-y-2 text-sm font-medium text-dcg-slate">
                     Notice period (optional)
                     <input
                       name="noticePeriod"
@@ -527,18 +516,18 @@ export default function CareersClient({
                   </label>
                 </div>
 
-                <label className="block space-y-2 text-sm font-medium text-slate-700">
+                <label className="block space-y-2 text-sm font-medium text-dcg-slate">
                   Upload CV (PDF or DOCX, up to {Math.round(CV_MAX_BYTES / 1024)} KB)
                   <input
                     type="file"
                     name="cv"
                     accept={CV_ACCEPT}
                     onChange={resetApplicationFeedback}
-                    className={`${inputClassName} file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-slate-700`}
+                    className={`${inputClassName} file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-dcg-slate`}
                   />
                 </label>
 
-                <label className="space-y-2 text-sm font-medium text-slate-700">
+                <label className="space-y-2 text-sm font-medium text-dcg-slate">
                   Why this role?
                   <textarea
                     required
@@ -588,12 +577,12 @@ export default function CareersClient({
                   role="status"
                   aria-live="polite"
                   aria-atomic="true"
-                  className={`text-xs ${
+                  className={`text-sm ${
                     applicationState === "error"
                       ? "text-red-600"
                       : applicationState === "submitted"
                         ? "text-emerald-700"
-                        : "text-slate-600"
+                        : "text-dcg-slate"
                   }`}
                 >
                   {applicationMessage}

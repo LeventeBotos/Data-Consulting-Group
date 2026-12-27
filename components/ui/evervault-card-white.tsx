@@ -48,9 +48,9 @@ export const EvervaultCardWhite = ({
           randomString={randomString}
         />
         <div className="relative z-10 flex items-center justify-center px-4">
-          <div className="relative flex h-32 w-32 items-center justify-center rounded-full text-3xl font-bold text-slate-900 sm:h-40 sm:w-40 sm:text-4xl lg:h-44 lg:w-44">
+          <div className="relative flex h-32 w-32 items-center justify-center rounded-full text-3xl font-medium text-dcg-ink sm:h-40 sm:w-40 sm:text-4xl lg:h-44 lg:w-44">
             <div className="absolute inset-0 rounded-full bg-white blur-sm" />
-            <span className="z-20 text-center text-slate-900">{text}</span>
+            <span className="z-20 text-center text-dcg-ink">{text}</span>
           </div>
         </div>
       </div>

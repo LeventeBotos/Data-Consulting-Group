@@ -19,12 +19,12 @@ const SectionTitle = ({
         "text-center": center,
       })}
     >
-      <h2 className="text-2xl font-semibold tracking-tight text-dcg-ink md:text-3xl">
+      <h2 className="text-3xl md:text-4xl leading-tight font-medium text-dcg-ink">
         {title}
       </h2>
       <p
         className={cn(
-          "mt-3 max-w-xl text-sm text-dcg-slate md:text-base",
+          "mt-3 max-w-xl text-base text-dcg-slate",
           center && "mx-auto",
         )}
       >

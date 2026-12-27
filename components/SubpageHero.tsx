@@ -14,18 +14,12 @@ type HeroAction = {
   size?: "default" | "lg" | "sm";
 };
 
-type HeroChip = {
-  label: string;
-  href?: string;
-};
-
 type SubpageHeroProps = {
-  eyebrow: string;
+  /** Page name used in click tracking; not shown on the page. */
+  context: string;
   title: string | React.ReactNode;
   description: string;
-  emphasis?: string;
   actions?: HeroAction[];
-  chips?: HeroChip[];
   align?: "left" | "center";
   className?: string;
   topSlot?: React.ReactNode;
@@ -34,12 +28,10 @@ type SubpageHeroProps = {
 };
 
 const SubpageHero = ({
-  eyebrow,
+  context,
   title,
   description,
-  emphasis,
   actions = [],
-  chips = [],
   align = "left",
   className,
   topSlot,
@@ -47,22 +39,6 @@ const SubpageHero = ({
   nobottom = false,
 }: SubpageHeroProps) => {
   const isCentered = align === "center";
-
-  const titleContent =
-    typeof title === "string" && emphasis
-      ? (() => {
-          const parts = title.split(emphasis);
-          if (parts.length === 1) return title;
-
-          return (
-            <>
-              {parts[0]}
-              <span className="subpage-hero-title-gradient">{emphasis}</span>
-              {parts.slice(1).join(emphasis)}
-            </>
-          );
-        })()
-      : title;
 
   return (
     <section
@@ -73,15 +49,7 @@ const SubpageHero = ({
         className,
       )}
     >
-      {/* Layer 0: base paint (behind everything) */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        aria-hidden="true"
-      >
-        <div className="subpage-hero-base" />
-      </div>
-
-      {/* Layer 1: dotted glow (above base, below blobs/sheen) */}
+      {/* Dotted pattern */}
       <DottedGlowBackground
         className={cn(
           "pointer-events-none absolute inset-0 z-[3]",
@@ -100,22 +68,7 @@ const SubpageHero = ({
         speedScale={1}
       />
 
-      {/* Layer 2: your existing background elements */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[2]"
-        aria-hidden="true"
-      >
-        <div className="subpage-hero-orb subpage-hero-orb-one" />
-        <div className="subpage-hero-orb subpage-hero-orb-two" />
-        <div className="subpage-hero-orb subpage-hero-orb-three" />
-        <div className="subpage-hero-blob subpage-hero-blob-one" />
-        <div className="subpage-hero-blob subpage-hero-blob-two" />
-        <div className="subpage-hero-blob subpage-hero-blob-three" />
-        <div className="subpage-hero-sheen" />
-        <div className="subpage-hero-vignette" />
-      </div>
-
-      {/* Layer 3: content */}
+      {/* Content */}
       <div className="relative z-[3] dcg-section w-full">
         <div
           className={cn(
@@ -132,15 +85,12 @@ const SubpageHero = ({
           >
             {topSlot ? <div className="text-sm">{topSlot}</div> : null}
 
-            <p className="text-xs text-white/50 font-semibold uppercase tracking-[0.26em]">
-              {eyebrow}
-            </p>
 
-            <h1 className="text-4xl font-semibold leading-tight text-zinc-50 md:text-5xl">
-              {titleContent}
+            <h1 className="text-4xl md:text-5xl leading-tight font-medium text-white">
+              {title}
             </h1>
 
-            <p className="leading-8 text-zinc-300 md:text-lg">{description}</p>
+            <p className="text-lg text-white/70">{description}</p>
 
             {actions.length ? (
               <div
@@ -153,7 +103,11 @@ const SubpageHero = ({
                   <Button
                     key={action.label}
                     asChild
-                    variant={action.variant ?? "primary"}
+                    variant={
+                      action.variant === "secondary"
+                        ? "secondaryOnDark"
+                        : "primaryOnDark"
+                    }
                     size={action.size ?? "lg"}
                   >
                     <Link
@@ -163,7 +117,7 @@ const SubpageHero = ({
                           label: action.label,
                           href: action.href,
                           location: "subpage_hero",
-                          context: eyebrow,
+                          context,
                         })
                       }
                     >
@@ -171,42 +125,6 @@ const SubpageHero = ({
                     </Link>
                   </Button>
                 ))}
-              </div>
-            ) : null}
-
-            {chips.length ? (
-              <div
-                className={cn(
-                  "flex flex-wrap gap-2 pt-2",
-                  isCentered ? "justify-center" : "justify-start",
-                )}
-              >
-                {chips.map((chip) =>
-                  chip.href ? (
-                    <Link
-                      key={chip.label}
-                      href={chip.href}
-                      className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-zinc-200 transition hover:bg-white/[0.1]"
-                      onClick={() =>
-                        track("cta_click", {
-                          label: chip.label,
-                          href: chip.href,
-                          location: "subpage_hero_chip",
-                          context: eyebrow,
-                        })
-                      }
-                    >
-                      {chip.label}
-                    </Link>
-                  ) : (
-                    <span
-                      key={chip.label}
-                      className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-zinc-200"
-                    >
-                      {chip.label}
-                    </span>
-                  ),
-                )}
               </div>
             ) : null}
           </div>

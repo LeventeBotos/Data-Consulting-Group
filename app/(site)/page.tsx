@@ -76,8 +76,8 @@ export default function Home() {
       <HeroVideoSection />
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-2 md:px-4">
         <SectionTitle
-          title="Unlocking Potential & Delivering Business Value at Speed"
-          subtitle="At DCG we impower organizations to transform ambition into impact. Our cutting-edge solutions combine the latest technology, advanced analytics, and deep industry expertise to unlock growth and deliver measurable value."
+          title="Delivering business value at speed"
+          subtitle="We combine current technology, advanced analytics and deep industry expertise to help organisations grow and deliver measurable value."
           nomb={true}
         />
         <WhyDcgBento />
@@ -102,7 +102,7 @@ export default function Home() {
       <HomeTimelineSection />
       <div className="mx-auto max-w-7xl px-2 md:px-4 flex flex-col gap-10">
         <SectionTitle
-          title="Momentum is real. So are the capability gaps."
+          title="AI use is growing faster than the skills to use it"
           subtitle=" Employees are rapidly adopting AI, but training, workflow integration
           and trust are lagging. We help organizations move beyond pilots and
           point tools to system-level impact."
@@ -113,8 +113,7 @@ export default function Home() {
       <AiCompaniesVideo />
       <HomeDeferredSections />
       <ContactCtaSection
-        eyebrow="Next step"
-        title="Let's build tomorrow together."
+        title="Let's build tomorrow together"
         description="Whether you're exploring your first AI use-cases or scaling an existing data and AI portfolio, we help you move from slideware to impact quickly and responsibly."
         primaryLabel="Schedule a conversation"
         primaryHref="/contact"

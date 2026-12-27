@@ -150,9 +150,8 @@ export default function IndustriesPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <SubpageHero
-        eyebrow="Industries"
-        title="Industry expertise delivered through practical AI and analytics programs."
-        emphasis="playbooks"
+        context="Industries"
+        title="Industry expertise delivered through practical AI and analytics programs"
         description="We work with teams in retail, energy, finance, technology, transportation, aviation, and property technology to turn data and AI initiatives into measurable operational outcomes."
         actions={[
           {
@@ -171,10 +170,10 @@ export default function IndustriesPage() {
       <section className="dcg-section py-14 md:py-20">
         <div className="grid gap-10 lg:grid-cols-[240px_1fr] lg:gap-14">
           <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-dcg-lightBlue">
+            <p className="text-base font-medium text-dcg-ink">
               Industries we serve
             </p>
-            <ul className="space-y-3 text-sm">
+            <ul className="text-base space-y-3">
               {industries.map((industry) => (
                 <li key={industry.key}>
                   <a
@@ -190,13 +189,10 @@ export default function IndustriesPage() {
 
           <div className="space-y-10">
             <div className="max-w-3xl space-y-3">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-dcg-lightBlue">
-                INDUSTRY
-              </p>
-              <h2 className="text-3xl font-semibold text-dcg-ink md:text-4xl">
-                Built For the Future
+              <h2 className="text-3xl md:text-4xl leading-tight font-medium text-dcg-ink">
+                Built for the future
               </h2>
-              <p className="text-dcg-slate md:text-lg">
+              <p className="text-dcg-slate">
                 Every industry has different constraints. We tailor delivery to
                 operational, regulatory, and technology conditions while keeping
                 execution fast and measurable.
@@ -212,15 +208,15 @@ export default function IndustriesPage() {
                 >
                   <div className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
                     <div className="space-y-3">
-                      <h3 className="text-2xl font-semibold text-dcg-ink">
+                      <h3 className="text-xl font-medium text-dcg-ink">
                         {industry.title}
                       </h3>
-                      <p className="text-sm text-dcg-slate">
+                      <p className="text-base text-dcg-slate">
                         {industry.summary}
                       </p>
                       <Link
                         href={industry.href}
-                        className="inline-flex text-sm font-semibold text-dcg-blue hover:text-dcg-lightBlue"
+                        className="inline-flex text-sm font-medium text-dcg-blue hover:text-dcg-lightBlue"
                       >
                         View related projects
                       </Link>
@@ -228,10 +224,10 @@ export default function IndustriesPage() {
 
                     <div className="grid gap-6 md:grid-cols-2">
                       <div>
-                        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-dcg-lightBlue">
+                        <p className="text-base mb-2 font-medium text-dcg-ink">
                           Core capabilities
                         </p>
-                        <ul className="space-y-2 text-sm text-dcg-slate">
+                        <ul className="text-base space-y-2 text-dcg-slate">
                           {industry.capabilities.map((item) => (
                             <li key={item}>{item}</li>
                           ))}
@@ -239,10 +235,10 @@ export default function IndustriesPage() {
                       </div>
 
                       <div>
-                        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-dcg-lightBlue">
+                        <p className="text-base mb-2 font-medium text-dcg-ink">
                           Typical outcomes
                         </p>
-                        <ul className="space-y-2 text-sm text-dcg-slate">
+                        <ul className="text-base space-y-2 text-dcg-slate">
                           {industry.outcomes.map((item) => (
                             <li key={item}>{item}</li>
                           ))}
@@ -260,11 +256,8 @@ export default function IndustriesPage() {
       <section className="dcg-section pb-16 md:pb-20">
         <div className="space-y-8">
           <div className="max-w-3xl space-y-3">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-dcg-lightBlue">
-              How we engage
-            </p>
-            <h2 className="text-3xl font-semibold text-dcg-ink md:text-4xl">
-              A delivery model built for production outcomes.
+            <h2 className="text-3xl md:text-4xl leading-tight font-medium text-dcg-ink">
+              A delivery model built for production outcomes
             </h2>
           </div>
 
@@ -274,10 +267,10 @@ export default function IndustriesPage() {
                 key={stage.title}
                 className="grid gap-4 border-b border-dcg-lightBlue/20 py-6 last:border-b-0 md:grid-cols-[220px_1fr]"
               >
-                <p className="text-sm font-semibold text-dcg-ink">
+                <p className="text-base font-medium text-dcg-ink">
                   {stage.title}
                 </p>
-                <ul className="space-y-2 text-sm text-dcg-slate">
+                <ul className="text-base space-y-2 text-dcg-slate">
                   {stage.bullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>
                   ))}
@@ -288,7 +281,6 @@ export default function IndustriesPage() {
         </div>
       </section>
       <ContactCtaSection
-        eyebrow="Next step"
         title="Need an industry-specific delivery plan?"
         description="We can help you prioritize high-impact use cases and sequence execution around your operational constraints."
         primaryLabel="Talk to our team"

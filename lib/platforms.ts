@@ -127,7 +127,7 @@ export const platforms: PlatformDefinition[] = [
     hero: {
       headline: "Conversational Analytics & Commerce",
       description:
-        "Use AI-driven conversations to acquire, convert and support customers—while capturing the intents and objections you can act on across the funnel.",
+        "Use AI-driven conversations to acquire, convert and support customers, while capturing the intents and objections you can act on across the funnel.",
       kicker: "DCG AI PLATFORM",
       partnerNote:
         "Purpose-built for CX, sales, and product owners who need safe, on-brand conversations at scale.",
@@ -211,7 +211,7 @@ export const platforms: PlatformDefinition[] = [
     hero: {
       headline: "DCG 360 Salesforce Assessment",
       description:
-        "Automate diagnostics on your CRM landscape and generate a prioritized roadmap for process, data, and AI improvements—fast.",
+        "Automate diagnostics on your CRM landscape and generate a prioritized roadmap for process, data, and AI improvements, fast.",
       kicker: "DCG AI PLATFORM",
       partnerNote:
         "For revenue, operations, and IT leaders who need clarity before scaling automation or AI on Salesforce.",

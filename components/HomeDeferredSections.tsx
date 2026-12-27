@@ -54,31 +54,26 @@ const testimonials = [
     quote:
       "The attention to detail and innovative features have completely transformed our workflow. This is exactly what we've been looking for.",
     name: "Sarah Chen",
-    title: "Title",
   },
   {
     quote:
       "Implementation was seamless and the results exceeded our expectations. The platform's flexibility is remarkable.",
     name: "Michael Rodriguez",
-    title: "Title",
   },
   {
     quote:
       "This solution has significantly improved our team's productivity. The intuitive interface makes complex tasks simple.",
     name: "Emily Watson",
-    title: "Title",
   },
   {
     quote:
       "Outstanding support and robust features. It's rare to find a product that delivers on all its promises.",
     name: "James Kim",
-    title: "Title",
   },
   {
     quote:
       "The scalability and performance have been game-changing for our organization. Highly recommend to any growing business.",
     name: "Lisa Thompson",
-    title: "Title",
   },
 ];
 
@@ -87,10 +82,10 @@ const timeline = [
     title: "1",
     content: (
       <div>
-        <h3 className="mb-3 text-2xl font-semibold text-dcg-ink">
+        <h3 className="text-xl mb-3 font-medium text-dcg-ink">
           Pipeline Orchestration & Forecasting Agent
         </h3>
-        <p className="text-xs leading-relaxed text-dcg-slate md:text-sm">
+        <p className="text-base text-dcg-slate">
           Translates high-level growth targets into executable workflows,
           coordinating sales, marketing, and success to maintain real-time
           pipeline and forecast accuracy.
@@ -102,10 +97,10 @@ const timeline = [
     title: "2",
     content: (
       <div>
-        <h3 className="mb-3 text-2xl font-semibold text-dcg-ink">
+        <h3 className="text-xl mb-3 font-medium text-dcg-ink">
           Lead Generation & Qualification Agent
         </h3>
-        <p className="text-xs leading-relaxed text-dcg-slate md:text-sm">
+        <p className="text-base text-dcg-slate">
           Identifies and prioritizes ideal accounts using first-party,
           third-party and intent signals, ensuring teams focus on opportunities
           with the highest probability to convert.
@@ -117,10 +112,10 @@ const timeline = [
     title: "3",
     content: (
       <div>
-        <h3 className="mb-3 text-2xl font-semibold text-dcg-ink">
+        <h3 className="text-xl mb-3 font-medium text-dcg-ink">
           Deal Conversion & Pricing Agent
         </h3>
-        <p className="text-xs leading-relaxed text-dcg-slate md:text-sm">
+        <p className="text-base text-dcg-slate">
           Crafts proposals, aligns pricing with guardrails, coordinates legal
           and finance, and accelerates deal cycles while maintaining margin
           integrity.
@@ -132,10 +127,10 @@ const timeline = [
     title: "4",
     content: (
       <div>
-        <h3 className="mb-3 text-2xl font-semibold text-dcg-ink">
+        <h3 className="text-xl mb-3 font-medium text-dcg-ink">
           Account Intelligence & Opportunity Mapping Agent
         </h3>
-        <p className="text-xs leading-relaxed text-dcg-slate md:text-sm">
+        <p className="text-base text-dcg-slate">
           Builds a dynamic map of buying groups, identifies whitespace,
           interprets intent signals, and recommends next best actions,
           narratives, and plays.
@@ -147,10 +142,10 @@ const timeline = [
     title: "5",
     content: (
       <div>
-        <h3 className="mb-3 text-2xl font-semibold text-dcg-ink">
+        <h3 className="text-xl mb-3 font-medium text-dcg-ink">
           Customer Success & Retention Agent
         </h3>
-        <p className="text-xs leading-relaxed text-dcg-slate md:text-sm">
+        <p className="text-base text-dcg-slate">
           Monitors product usage and engagement, flags churn risks early, and
           triggers expansion or renewal plays, so teams can focus on strategic
           customer conversations.
@@ -183,7 +178,7 @@ export function HomeTimelineSection() {
   return (
     <>
       <SectionTitle
-        title="Five AI Agents Every Sales Leader Needs to Know"
+        title="Five AI agents every sales leader needs to know"
         subtitle="Humans and AI are beginning to work as coordinated systems. Specialized AI agents now connect across the revenue stack to orchestrate workflows, uncover opportunities, and drive customer adoption with precision."
         nomb={false}
         center
@@ -198,7 +193,7 @@ export default function HomeDeferredSections() {
     <>
       <div className="mx-auto max-w-7xl px-2 md:px-4 flex flex-col gap-10">
         <SectionTitle
-          title={"Success Stories"}
+          title="Success stories"
           subtitle="Real results from real projects with industry leaders."
           nomb={true}
         />
@@ -206,15 +201,15 @@ export default function HomeDeferredSections() {
       </div>
 
       <SectionTitle
-        title="Our Team Spans the Globe"
-        subtitle="Connecting continents with innovative solutions."
+        title="Our team spans the globe"
+        subtitle="Based in London, with a team across four continents."
         nomb={true}
         center
       />
       <WorldMapSection dots={worldMapDots} />
 
       <SectionTitle
-        title="What Our Clients Say"
+        title="What our clients say"
         subtitle="Hear from industry leaders who trust us with their digital transformation."
         nomb={true}
         center={true}

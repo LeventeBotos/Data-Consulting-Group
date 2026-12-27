@@ -55,7 +55,7 @@ export function WorldMap({ dots = [], lineColor = "#009ACA" }: MapProps) {
   return (
     <div
       ref={containerRef}
-      className="w-full rounded-lg relative font-sans"
+      className="w-full rounded-lg relative"
       style={{ aspectRatio: `${mapWidth} / ${mapHeight}` }}
     >
       <img
@@ -80,7 +80,7 @@ export function WorldMap({ dots = [], lineColor = "#009ACA" }: MapProps) {
               <motion.path
                 d={createCurvedPath(startPoint, endPoint)}
                 fill="none"
-                stroke="url(#path-gradient)"
+                stroke={lineColor}
                 strokeWidth="0.5"
                 initial={{
                   pathLength: 0,
@@ -104,15 +104,6 @@ export function WorldMap({ dots = [], lineColor = "#009ACA" }: MapProps) {
             </g>
           );
         })}
-
-        <defs>
-          <linearGradient id="path-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#009ACA" stopOpacity="0" />
-            <stop offset="10%" stopColor="#009ACA" stopOpacity="1" />
-            <stop offset="90%" stopColor="#00CACA" stopOpacity="1" />
-            <stop offset="100%" stopColor="#00CACA" stopOpacity="0" />
-          </linearGradient>
-        </defs>
 
         {dots.map((dot, i) => {
           const startPoint = projectPoint(dot.start.lat, dot.start.lng);

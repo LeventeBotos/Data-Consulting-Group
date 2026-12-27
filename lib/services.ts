@@ -18,7 +18,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "Data strategy, governance, and architectures that keep metrics trusted.",
     intro: "Data strategy, governance, and architectures that keep metrics trusted and teams aligned.",
     summary:
-      "We establish operating models, stewardship, and semantic layers that turn data into a dependable business asset—so leaders get one version of the truth and teams can move faster.",
+      "We establish operating models, stewardship, and semantic layers that turn data into a dependable business asset, so leaders get one version of the truth and teams can move faster.",
     highlights: [
       "Data strategy and operating model tied to business KPIs.",
       "Governance, lineage, and quality baselines for critical datasets.",
@@ -158,7 +158,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "Modern lakehouse foundations with security, interoperability, and FinOps baked in.",
     intro: "Modern lakehouse foundations with security, interoperability, and FinOps baked in.",
     summary:
-      "We architect and implement cloud data platforms—combining ingestion, storage, governance, and serving layers—so AI and analytics teams can build with confidence.",
+      "We architect and implement cloud data platforms that combine ingestion, storage, governance, and serving layers, so AI and analytics teams can build with confidence.",
     highlights: [
       "Platform blueprints across storage, compute, and governance.",
       "Streaming and batch ingestion with lineage and quality checks.",
@@ -263,7 +263,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "A storefront for governed data and AI products with clear ownership and SLAs.",
     intro: "A storefront for governed data and AI products with clear ownership and SLAs.",
     summary:
-      "We build portals where teams can discover, request, and integrate data and AI products with confidence—complete with documentation, contracts, and observability.",
+      "We build portals where teams can discover, request, and integrate data and AI products with confidence, complete with documentation, contracts, and observability.",
     highlights: [
       "Product catalog with documentation, schemas, and examples.",
       "Self-service access requests with policy enforcement.",
@@ -368,7 +368,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "Statistical modeling and experimentation to prove value quickly.",
     intro: "Statistical modeling, experimentation, and decision science to prove value quickly.",
     summary:
-      "We frame hypotheses, build models, and run experiments that quantify impact—then package the insights into production-ready services.",
+      "We frame hypotheses, build models, and run experiments that quantify impact, then package the insights into production-ready services.",
     highlights: [
       "Causal inference, forecasting, and optimization models.",
       "Experiment design, A/B testing, and uplift measurement.",
@@ -473,7 +473,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "Vision systems for detection, tracking, and quality control across environments.",
     intro: "Vision systems for detection, tracking, and quality control across environments.",
     summary:
-      "We build and deploy vision models for inspection, monitoring, and automation—covering data pipelines, labeling, and edge or cloud deployment.",
+      "We build and deploy vision models for inspection, monitoring, and automation, covering data pipelines, labeling, and edge or cloud deployment.",
     highlights: [
       "Data acquisition, labeling, and augmentation pipelines.",
       "Detection, segmentation, and tracking models tuned to your environment.",
@@ -508,7 +508,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "Connected operations with sensors, automation, and predictive intelligence.",
     intro: "Connected operations with sensors, automation, and predictive intelligence.",
     summary:
-      "We modernize plants and supply chains with telemetry, analytics, and automation—linking OT and IT to boost uptime and throughput.",
+      "We modernize plants and supply chains with telemetry, analytics, and automation, linking OT and IT to boost uptime and throughput.",
     highlights: [
       "Sensor and IoT data integration with governance and security.",
       "Predictive maintenance, OEE analytics, and anomaly detection.",
@@ -578,7 +578,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "Advanced architectures tuned for complex signals, from time series to media.",
     intro: "Advanced architectures tuned for complex signals, from time series to media.",
     summary:
-      "We design and train deep learning systems—transformers, CNNs, RNNs, and hybrids—optimized for your data, latency, and deployment constraints.",
+      "We design and train deep learning systems (transformers, CNNs, RNNs, and hybrids) optimized for your data, latency, and deployment constraints.",
     highlights: [
       "Architecture selection and experimentation for your modalities.",
       "Training pipelines with distributed compute and efficient tuning.",
@@ -613,7 +613,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "LLM applications with retrieval, grounding, and evaluation built-in.",
     intro: "LLM applications with retrieval, grounding, and evaluation built-in.",
     summary:
-      "We build LLM-powered experiences with retrieval-augmented generation, grounding, and tool use—paired with evaluation to keep answers accurate and safe.",
+      "We build LLM-powered experiences with retrieval-augmented generation, grounding, and tool use, paired with evaluation to keep answers accurate and safe.",
     highlights: [
       "Document processing, chunking, and vector search pipelines.",
       "Prompting, tool use, and orchestration patterns for complex tasks.",
@@ -648,7 +648,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "Multi-step AI agents that take action with safety, oversight, and metrics.",
     intro: "Multi-step AI agents that take action with safety, oversight, and metrics.",
     summary:
-      "We design agentic systems that plan, call tools, and act across workflows—instrumented with policies, approvals, and telemetry so they stay trustworthy.",
+      "We design agentic systems that plan, call tools, and act across workflows, instrumented with policies, approvals, and telemetry so they stay trustworthy.",
     highlights: [
       "Task decomposition, planning, and multi-tool orchestration.",
       "Guardrails for permissions, approvals, and human-in-the-loop.",
@@ -683,7 +683,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "Reliable, cost-aware cloud operations with SRE, security, and FinOps.",
     intro: "Reliable, cost-aware cloud operations with SRE, security, and FinOps.",
     summary:
-      "We run and optimize cloud estates with observability, automation, and security—keeping services reliable while controlling spend.",
+      "We run and optimize cloud estates with observability, automation, and security, keeping services reliable while controlling spend.",
     highlights: [
       "SRE practices: SLOs, error budgets, and incident response.",
       "Infrastructure as code, automation, and golden paths.",
@@ -788,7 +788,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "GCP-native data and AI platforms with secure, automated operations.",
     intro: "GCP-native data and AI platforms with secure, automated operations.",
     summary:
-      "We design GCP environments leveraging BigQuery, Vertex AI, and GKE—paired with security, networking, and cost governance that scales with your teams.",
+      "We design GCP environments with BigQuery, Vertex AI, and GKE, paired with security, networking, and cost governance that scales with your teams.",
     highlights: [
       "Landing zones with IAM, VPC, and org policy baselines.",
       "Analytics on BigQuery with Dataflow, Dataproc, and Pub/Sub.",
@@ -823,7 +823,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "Lakehouse delivery on Databricks with governance, performance, and ML best practices.",
     intro: "Lakehouse delivery on Databricks with governance, performance, and ML best practices.",
     summary:
-      "We implement Databricks platforms with Unity Catalog, Delta, and MLflow—ensuring governance, performance, and operational excellence across data and AI workloads.",
+      "We implement Databricks platforms with Unity Catalog, Delta, and MLflow, ensuring governance, performance, and operational excellence across data and AI workloads.",
     highlights: [
       "Workspace design, Unity Catalog, and security model setup.",
       "Delta Lake architectures with streaming and batch pipelines.",
@@ -893,7 +893,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "Graph solutions on Neo4j for recommendations, fraud, and knowledge graphs.",
     intro: "Graph solutions on Neo4j for recommendations, fraud, and knowledge graphs.",
     summary:
-      "We build graph data models and applications on Neo4j—covering data ingestion, Cypher optimization, and integration with analytics and AI workflows.",
+      "We build graph data models and applications on Neo4j, covering data ingestion, Cypher optimization, and integration with analytics and AI workflows.",
     highlights: [
       "Graph schema design and migration from relational sources.",
       "Efficient Cypher queries, indexing, and caching strategies.",
@@ -928,7 +928,7 @@ const serviceCatalog: ServiceDetail[] = [
     excerpt: "Dataiku platforms with governed projects, MLOps, and collaboration.",
     intro: "Dataiku platforms with governed projects, MLOps, and collaboration.",
     summary:
-      "We implement Dataiku to accelerate governed analytics and ML—setting up projects, security, and CI/CD so teams can collaborate safely and ship faster.",
+      "We implement Dataiku to accelerate governed analytics and ML, setting up projects, security, and CI/CD so teams can collaborate safely and ship faster.",
     highlights: [
       "Instance setup with security, roles, and connections.",
       "Project templates, flow standards, and data governance.",

@@ -19,59 +19,59 @@ export function WhyDcgBento() {
       {/* Row 1 */}
       {/* Artificial Intelligence */}
       <GridItem
-        icon={<BrainCircuit className="h-4 w-4 text-black" />}
+        icon={<BrainCircuit className="h-4 w-4 text-dcg-ink" />}
         title="Artificial Intelligence"
         description="We embed AI and data at the core of your operating model, not as isolated experiments."
       />
 
       {/* Generative AI */}
       <GridItem
-        icon={<BarChart3 className="h-4 w-4 text-black" />}
+        icon={<BarChart3 className="h-4 w-4 text-dcg-ink" />}
         title="Generative AI"
         description="£30M+ in cost savings delivered across 200+ projects through data-driven optimisation and intelligent automation."
       />
 
       {/* Agentic AI */}
       <GridItem
-        icon={<Bot className="h-4 w-4 text-black" />}
+        icon={<Bot className="h-4 w-4 text-dcg-ink" />}
         title="Agentic AI"
         description="AI agents that plan, act and coordinate across your systems, with human oversight and clear guardrails at every step."
       />
 
       {/* Artificial Intelligence Data Platform (AIDP) */}
       <GridItem
-        icon={<Rocket className="h-4 w-4 text-black" />}
+        icon={<Rocket className="h-4 w-4 text-dcg-ink" />}
         title="Artificial Intelligence Data Platform (AIDP)"
-        description="Battle-tested teams move rapidly from idea to production, balancing innovation with governance and compliance."
+        description="Experienced teams move rapidly from idea to production, balancing innovation with governance and compliance."
       />
 
       {/* Row 2 */}
       {/* Data Engineering Platform */}
       <GridItem
-        icon={<Database className="h-4 w-4 text-black" />}
+        icon={<Database className="h-4 w-4 text-dcg-ink" />}
         title="Data Engineering Platform"
         description="Reliable batch and streaming pipelines that turn raw data into governed, reusable datasets for analytics and AI."
       />
 
       {/* Master Data Management (MDM) */}
       <GridItem
-        icon={<Shield className="h-4 w-4 text-black" />}
+        icon={<Shield className="h-4 w-4 text-dcg-ink" />}
         title="Master Data Management (MDM)"
         description="PCI compliant with bank-level security standards ensuring trust, resilience and adherence to global regulations."
       />
 
       {/* Unified Asset Model (UAM) */}
       <GridItem
-        icon={<Target className="h-4 w-4 text-black" />}
+        icon={<Target className="h-4 w-4 text-dcg-ink" />}
         title="Unified Asset Model (UAM)"
-        description="End-to-end design, build and run — with measurable impact on revenue, cost, risk and customer experience."
+        description="End-to-end design, build and run, with measurable impact on revenue, cost, risk and customer experience."
       />
 
       {/* Digital Twin (DT) */}
       <GridItem
-        icon={<Briefcase className="h-4 w-4 text-black" />}
+        icon={<Briefcase className="h-4 w-4 text-dcg-ink" />}
         title="Digital Twin (DT)"
-        description="Hands-on experience across financial services, energy, retail, technology and transport — helping you see around corners."
+        description="Hands-on experience across financial services, energy, retail, technology and transport."
       />
     </ul>
   );
@@ -100,10 +100,10 @@ const GridItem = ({ icon, title, description }: GridItemProps) => {
               {icon}
             </div>
             <div className="space-y-2 sm:space-y-3">
-              <h3 className="-tracking-4 pt-0.5 font-sans text-base/5 sm:text-xl/[1.375rem] font-semibold text-balance text-black md:text-2xl/[1.875rem] xl:text-xl/[1.625rem]">
+              <h3 className="text-base sm:text-xl pt-0.5 font-medium text-balance text-dcg-ink">
                 {title}
               </h3>
-              <p className="font-sans text-sm/[1.125rem] text-black md:text-base/[1.375rem]">
+              <p className="text-base text-dcg-slate">
                 {description}
               </p>
             </div>

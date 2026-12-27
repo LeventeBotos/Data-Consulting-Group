@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type ContactCtaSectionProps = {
-  eyebrow: string;
   title: string;
   description: string;
   primaryLabel?: string;
@@ -14,7 +13,6 @@ type ContactCtaSectionProps = {
 };
 
 export default function ContactCtaSection({
-  eyebrow,
   title,
   description,
   primaryLabel = "Talk to our team",
@@ -32,10 +30,7 @@ export default function ContactCtaSection({
     >
       <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-dcg-slate">
-            {eyebrow}
-          </p>
-          <h2 className="text-2xl font-semibold text-dcg-ink md:text-3xl">
+          <h2 className="text-3xl md:text-4xl leading-tight font-medium text-dcg-ink">
             {title}
           </h2>
           <p className="max-w-2xl text-dcg-slate">{description}</p>

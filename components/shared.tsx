@@ -14,14 +14,14 @@ export function StatRow({
 }) {
   return (
     <div className="flex items-center justify-between rounded-2xl border border-dcg-lightBlue/15 bg-white px-3 py-2.5 shadow-sm">
-      <div className="text-xs text-dcg-slate">{label}</div>
+      <div className="text-sm text-dcg-slate">{label}</div>
       <div className="flex items-center gap-2">
         {badge && (
-          <span className="rounded-full border border-dcg-lightBlue/30 bg-dcg-lightGreen/15 px-2 py-0.5 text-[10px] font-semibold text-dcg-blue">
+          <span className="rounded-full border border-dcg-lightBlue/30 bg-dcg-lightGreen/15 px-2 py-0.5 text-sm font-medium text-dcg-blue">
             {badge}
           </span>
         )}
-        <span className="text-sm font-semibold text-dcg-ink">{value}</span>
+        <span className="text-sm font-medium text-dcg-ink">{value}</span>
       </div>
     </div>
   );
@@ -30,8 +30,8 @@ export function StatRow({
 export function ValueCard({ title, body }: { title: string; body: string }) {
   return (
     <div className="flex flex-col gap-3 rounded-3xl border border-dcg-lightBlue/20 bg-white p-5 shadow-md">
-      <h3 className="text-sm font-semibold text-dcg-ink">{title}</h3>
-      <p className="text-xs text-dcg-slate md:text-sm">{body}</p>
+      <h3 className="text-base font-medium text-dcg-ink">{title}</h3>
+      <p className="text-base text-dcg-slate">{body}</p>
     </div>
   );
 }
@@ -39,7 +39,7 @@ export function ValueCard({ title, body }: { title: string; body: string }) {
 export function QuestionCard({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex flex-col justify-between rounded-3xl border border-dcg-lightBlue/20 bg-white p-5 shadow-md">
-      <p className="text-sm font-semibold text-dcg-ink md:text-base">
+      <p className="text-base font-medium text-dcg-ink">
         {children}
       </p>
     </div>
@@ -61,12 +61,12 @@ export function PlatformCard({
       className="group flex flex-col justify-between rounded-3xl border border-dcg-lightBlue/25 bg-gradient-to-br from-white via-white to-dcg-sand p-5 shadow-md transition hover:-translate-y-0.5 hover:border-dcg-lightBlue/60 hover:shadow-lg"
     >
       <div>
-        <h3 className="text-sm font-semibold text-dcg-ink md:text-base">
+        <h3 className="text-base font-medium text-dcg-ink">
           {title}
         </h3>
-        <p className="mt-2 text-xs text-dcg-slate md:text-sm">{body}</p>
+        <p className="text-base mt-2 text-dcg-slate">{body}</p>
       </div>
-      <span className="mt-4 text-xs font-semibold text-dcg-blue opacity-80 group-hover:opacity-100">
+      <span className="mt-4 text-sm font-medium text-dcg-blue">
         Learn more →
       </span>
     </Link>
@@ -88,13 +88,13 @@ export function StatCard({
     <div
       className={`flex h-full flex-col gap-2 rounded-3xl border border-dcg-lightBlue/20 bg-white p-5 shadow-md ${className}`}
     >
-      <div className="text-xs font-semibold uppercase tracking-[0.15em] text-dcg-slate">
+      <div className="text-sm font-medium text-dcg-slate">
         {label}
       </div>
 
-      <div className="text-3xl font-semibold text-dcg-ink">{value}</div>
+      <div className="text-3xl font-medium text-dcg-ink">{value}</div>
 
-      {note && <p className="text-xs text-dcg-slate md:text-sm">{note}</p>}
+      {note && <p className="text-base text-dcg-slate">{note}</p>}
     </div>
   );
 }
@@ -102,12 +102,12 @@ export function StatCard({
 export function ServiceCard({ title, body, href }: ServiceCardProps) {
   const card = (
     <div className="flex h-full flex-col gap-3 rounded-3xl border border-dcg-lightBlue/20 bg-white p-5 shadow-md transition hover:-translate-y-0.5 hover:shadow-lg">
-      <h3 className="text-sm font-semibold text-dcg-ink md:text-base">
+      <h3 className="text-base font-medium text-dcg-ink">
         {title}
       </h3>
-      <p className="text-xs text-dcg-slate md:text-sm">{body}</p>
+      <p className="text-base text-dcg-slate">{body}</p>
       {href && (
-        <span className="text-xs font-semibold text-dcg-blue">
+        <span className="text-sm font-medium text-dcg-blue">
           View service →
         </span>
       )}

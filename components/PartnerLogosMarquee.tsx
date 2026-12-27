@@ -11,7 +11,7 @@ export default function PartnerLogosMarquee() {
       aria-label="Partner logos, infinite scroll"
       className="group w-full overflow-hidden py-10"
     >
-      <p className="mb-6 text-center text-xs uppercase tracking-[0.2em] text-slate-500">
+      <p className="text-sm mb-6 text-center text-dcg-slate">
         Trusted by industry leaders
       </p>
       <div className="[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">

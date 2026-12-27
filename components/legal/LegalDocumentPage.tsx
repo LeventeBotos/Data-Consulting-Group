@@ -30,13 +30,10 @@ export default function LegalDocumentPage({
       <section className="border-b border-white/10 bg-black pb-10 pt-28 text-white md:pb-14 md:pt-32">
         <div className="dcg-section">
           <div className="mx-auto max-w-4xl space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-white/60">
-              Legal
-            </p>
-            <h1 className="text-3xl font-semibold leading-tight md:text-5xl">
+            <h1 className="text-4xl md:text-5xl leading-tight font-medium">
               {title}
             </h1>
-            <p className="text-base leading-7 text-white/80 md:text-lg md:leading-8">
+            <p className="text-lg text-white/70">
               {description}
             </p>
           </div>
@@ -46,14 +43,14 @@ export default function LegalDocumentPage({
       <section className="py-10 md:py-14">
         <div className="dcg-section">
           <article className="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-            <p className="mb-8 text-sm font-medium text-slate-500">
+            <p className="text-sm mb-8 text-dcg-slate">
               Last updated: {lastUpdated}
             </p>
 
             {intro.map((paragraph, index) => (
               <p
                 key={`intro-${index}`}
-                className="mb-5 text-sm leading-7 text-slate-700 md:text-base"
+                className="text-base mb-5 text-dcg-slate"
               >
                 {paragraph}
               </p>
@@ -62,21 +59,21 @@ export default function LegalDocumentPage({
             <div className="space-y-10">
               {sections.map((section) => (
                 <section key={section.title} aria-label={section.title}>
-                  <h2 className="text-xl font-semibold text-slate-900 md:text-2xl">
+                  <h2 className="text-xl font-medium text-dcg-ink">
                     {section.title}
                   </h2>
 
                   {section.paragraphs?.map((paragraph, index) => (
                     <p
                       key={`${section.title}-paragraph-${index}`}
-                      className="mt-4 text-sm leading-7 text-slate-700 md:text-base"
+                      className="text-base mt-4 text-dcg-slate"
                     >
                       {paragraph}
                     </p>
                   ))}
 
                   {section.bullets?.length ? (
-                    <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-700 md:text-base">
+                    <ul className="text-base mt-4 list-disc space-y-2 pl-5 text-dcg-slate">
                       {section.bullets.map((bullet, index) => (
                         <li key={`${section.title}-bullet-${index}`}>
                           {bullet}
@@ -94,7 +91,7 @@ export default function LegalDocumentPage({
                   href={pdfHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-medium text-dcg-lightBlue hover:underline md:text-base"
+                  className="text-sm font-medium text-dcg-lightBlue hover:underline"
                 >
                   {pdfLabel}
                 </a>

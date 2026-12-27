@@ -57,7 +57,7 @@ export default async function ServiceDetailPage({
   return (
     <div className="flex flex-col min-h-screen">
       <SubpageHero
-        eyebrow={service.category}
+        context={service.category}
         title={service.title}
         description={service.intro}
         actions={[
@@ -67,10 +67,6 @@ export default async function ServiceDetailPage({
             variant: "secondary",
           },
           { label: "Talk with us", href: "/contact", variant: "primary" },
-        ]}
-        chips={[
-          { label: "Outcome aligned" },
-          { label: "Delivery focused", href: "/projects" },
         ]}
         // aside={
         //   <div className="dcg-card space-y-3">
@@ -93,32 +89,26 @@ export default async function ServiceDetailPage({
       <section className="dcg-section py-14 md:py-20 space-y-10">
         <div className="grid gap-6 md:grid-cols-2">
           <div className="dcg-card h-full">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-dcg-slate">
-              Where we focus
-            </p>
-            <h2 className="mt-2 text-2xl font-semibold text-dcg-ink">
+            <h2 className="text-xl font-medium text-dcg-ink">
               What we deliver
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-dcg-slate">
+            <ul className="text-base mt-4 space-y-3 text-dcg-slate">
               {service.highlights.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-dcg-lightBlue" />
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-dcg-lightBlue" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
           <div className="dcg-card h-full">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-dcg-slate">
-              Proof of value
-            </p>
-            <h2 className="mt-2 text-2xl font-semibold text-dcg-ink">
+            <h2 className="text-xl font-medium text-dcg-ink">
               Outcomes you can expect
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-dcg-slate">
+            <ul className="text-base mt-4 space-y-3 text-dcg-slate">
               {service.outcomes.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-dcg-lightGreen" />
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-dcg-lightGreen" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -127,13 +117,10 @@ export default async function ServiceDetailPage({
         </div>
 
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-dcg-lightGreen uppercase tracking-[0.2em]">
-            How we work
-          </p>
-          <h3 className="text-3xl font-bold text-dcg-ink">
+          <h3 className="text-3xl md:text-4xl leading-tight font-medium text-dcg-ink">
             Engagement building blocks
           </h3>
-          <p className="text-sm text-dcg-slate md:text-base max-w-4xl">
+          <p className="text-base text-dcg-slate max-w-4xl">
             Each engagement combines strategy, build, and adoption. We leave
             your teams with the assets, playbooks, and operating rhythms needed
             to keep improving after launch.
@@ -143,20 +130,16 @@ export default async function ServiceDetailPage({
         <div className="grid gap-4 md:grid-cols-3">
           {service.pillars.map((pillar) => (
             <div key={pillar.title} className="dcg-card-compact h-full">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-dcg-slate">
-                {service.title}
-              </p>
-              <h4 className="mt-2 text-lg font-semibold text-dcg-ink">
+              <h4 className="text-xl font-medium text-dcg-ink">
                 {pillar.title}
               </h4>
-              <p className="mt-2 text-sm text-dcg-slate">{pillar.body}</p>
+              <p className="text-base mt-2 text-dcg-slate">{pillar.body}</p>
             </div>
           ))}
         </div>
       </section>
       <ContactCtaSection
-        eyebrow="Next step"
-        title={`Ready to explore how ${service.title} can move the needle?`}
+        title={`Talk to us about ${service.title}`}
         description="We’ll align on the outcomes that matter, assemble the right team, and start with a fast, low-risk path to value."
         primaryLabel="Book a conversation"
         primaryHref="/contact"

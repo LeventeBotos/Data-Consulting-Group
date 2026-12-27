@@ -21,11 +21,11 @@ const AiCompaniesVideo = () => {
       </div>
 
       <div className="flex flex-col items-center self-center px-4 md:w-2/3 md:px-0">
-        <p className="pb-5 text-2xl font-semibold sm:text-3xl md:pb-8 md:text-5xl">
+        <p className="pb-5 text-3xl font-medium text-dcg-ink md:pb-8 md:text-4xl">
           of companies are AI future-built
         </p>
 
-        <p className="space-y-3 text-base leading-relaxed opacity-70 sm:text-lg md:text-2xl">
+        <p className="text-lg text-dcg-slate">
           Yet these leaders achieve{" "}
           <Highlighter action="box" color="#009ACA" isView>
             5× higher revenue growth

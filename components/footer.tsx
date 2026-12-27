@@ -83,18 +83,9 @@ export default function Footer() {
 
   return (
     <footer
-      className="relative overflow-hidden bg-black bg-gradient-to-br from-dcg-lightBlue to-dcg-lightGreen text-white"
+      className="relative overflow-hidden bg-black text-white"
       aria-label="Footer"
     >
-      {/* Grid pattern overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-10"
-        style={{
-          backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px)`,
-          backgroundSize: "20px 20px",
-        }}
-      />
-
       <div className="container relative z-10 py-16">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
@@ -112,9 +103,9 @@ export default function Footer() {
                   height={338}
                   className="h-5 w-auto"
                 />
-                <span className="font-bold text-xl">Data Consulting Group</span>
+                <span className="font-medium text-xl">Data Consulting Group</span>
               </Link>
-              <p className="max-w-xs mb-6 text-white/80">
+              <p className="max-w-xs mb-6 text-white/70">
                 Transforming ambition into AI-driven impact across data
                 platforms, analytics, and cloud for global enterprises.
               </p>
@@ -160,7 +151,7 @@ export default function Footer() {
             >
               <h3
                 id={`footer-section-${sectionIndex}`}
-                className="text-lg font-semibold"
+                className="text-base font-medium"
               >
                 {section.title}
               </h3>
@@ -182,7 +173,7 @@ export default function Footer() {
                     >
                       <Link
                         href={link.href}
-                        className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                        className="text-white/70 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                         onClick={() =>
                           track("nav_click", {
                             label: link.label,
@@ -208,7 +199,7 @@ export default function Footer() {
                     resetConsent();
                   }}
                   aria-label="Manage cookie preferences"
-                  className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  className="text-white/70 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   Manage cookies
                 </button>
@@ -225,7 +216,7 @@ export default function Footer() {
           transition={{ duration: 0.5, delay: 0.5 }}
         >
           <div className="grid gap-8 md:grid-cols-2">
-            <div className="space-y-2 text-white/80">
+            <div className="space-y-2 text-white/70">
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4" />
                 <span>London, United Kingdom</span>
@@ -279,7 +270,7 @@ export default function Footer() {
                 Let&apos;s build tomorrow together.
               </p>
             </div>
-            <div className="text-left text-sm text-white/60 md:text-right">
+            <div className="text-left text-sm text-white/70 md:text-right">
               <p>
                 &copy; {new Date().getFullYear()} Data Consulting Group Ltd. All
                 rights reserved.

@@ -5,14 +5,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
-          "bg-gradient-to-r from-dcg-lightBlue to-dcg-lightGreen text-white shadow-lg hover:shadow-xl",
+          "bg-zinc-900 text-zinc-50 hover:bg-zinc-900/90",
         secondary:
-          "border hover:border-dcg-lightGreen/50  hover:text-dcg-lightGreen shadow-sm hover:shadow-lg ",
+          "border border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-100",
+        // The same two buttons for dark sections.
+        primaryOnDark: "bg-white text-zinc-900 hover:bg-white/90",
+        secondaryOnDark:
+          "border border-white/20 bg-transparent text-white hover:bg-white/10",
         // Admin / utility variants (no arrow, neutral styling).
         ghost: "hover:bg-accent hover:text-accent-foreground",
         outline:
@@ -83,8 +87,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    const shouldShowArrow =
-      showArrow ?? (variant === "primary" && size !== "icon");
+    const shouldShowArrow = showArrow ?? false;
     const classes = cn(buttonVariants({ variant, size }), className);
     const explicitAriaLabel = props["aria-label"];
     const inferredAriaLabel =

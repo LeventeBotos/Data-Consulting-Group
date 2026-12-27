@@ -28,18 +28,16 @@ const Hero = () => {
         <div className="gap-10 flex flex-col items-center md:items-start">
           <h1
             id="home-hero-title"
-            className="text-4xl md:text-6xl font-bold leading-tight"
+            className="text-4xl md:text-6xl font-medium leading-tight"
           >
-            <span className="">Transforming ambitions into</span>
+            Transforming ambitions into
             <br />
-            <span className="bg-gradient-to-r from-dcg-lightBlue to-dcg-lightGreen bg-clip-text text-transparent">
-              AI-driven impact
-            </span>
+            AI-driven impact
           </h1>
 
           <p
             id="home-hero-copy"
-            className="md:text-lg px-4 text-sm opacity-75 max-w-2xl  leading-relaxed"
+            className="text-lg text-white/70 max-w-2xl"
           >
             We enable organisations to achieve sustained, measurable growth
             through end-to-end digital, technology, and data solutions,
@@ -47,10 +45,9 @@ const Hero = () => {
             complex transformation into scalable, real-world impact.
           </p>
 
-          <Button asChild variant="primary" className="self-start" size="lg">
+          <Button asChild variant="primaryOnDark" className="self-start" size="lg">
             <TrackedLink
               href="/projects"
-              className="text-xs md:text-sm"
               event="cta_click"
               eventParams={{
                 label: "Digital, Technology & Data",

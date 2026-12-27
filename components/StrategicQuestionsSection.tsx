@@ -58,21 +58,9 @@ export default function StrategicQuestionsSection() {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="relative overflow-hidden rounded-xl bg-white text-black border-black/5 border  shadow-xl">
+        <div className="relative overflow-hidden rounded-xl bg-white text-dcg-ink border-black/5 border  shadow-xl">
           <motion.div
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"
-            animate={{
-              x: ["-100%", "100%"],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Number.POSITIVE_INFINITY,
-              ease: "linear",
-            }}
-          />
-
-          <motion.div
-            className="absolute right-0 bottom-0  top-0 text-center flex flex-col justify-center text-7xl md:text-9xl font-bold text-black text-opacity-5"
+            className="absolute right-0 bottom-0  top-0 text-center flex flex-col justify-center text-7xl md:text-9xl font-medium text-black text-opacity-5"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
@@ -82,7 +70,7 @@ export default function StrategicQuestionsSection() {
 
           <div className="relative ">
             <motion.h2
-              className="text-xl p-6 pr-10 md:p-12  font-semibold leading-tight text-black/70 md:text-4xl"
+              className="text-xl p-6 pr-10 md:p-12  font-medium leading-tight text-dcg-ink md:text-4xl"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
@@ -106,7 +94,7 @@ export default function StrategicQuestionsSection() {
           </div>
 
           <motion.div
-            className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-dcg-lightBlue to-dcg-lightGreen"
+            className="absolute bottom-0 left-0 right-0 h-1 bg-dcg-lightBlue"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 4, ease: "linear" }}
@@ -121,7 +109,7 @@ export default function StrategicQuestionsSection() {
             key={index}
             className="rounded-xl bg-white p-6 shadow-md ring-1 ring-slate-200"
           >
-            <p className="text-sm font-medium leading-relaxed text-slate-700">
+            <p className="text-base font-medium text-dcg-slate">
               {question}
             </p>
           </div>

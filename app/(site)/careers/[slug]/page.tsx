@@ -99,27 +99,24 @@ export default async function JobPage({ params }: Params) {
     <article className="dcg-section mx-auto max-w-3xl space-y-8 py-14 md:py-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <JobViewTracker jobId={job.id} />
-      <Link href="/careers" className="text-sm text-slate-500 hover:text-slate-900">
+      <Link href="/careers" className="text-sm text-dcg-slate hover:text-dcg-ink">
         ← All roles
       </Link>
 
       <header className="space-y-3">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-dcg-lightGreen">
-          {categoryMeta[job.category].label}
-        </p>
-        <h1 className="text-3xl font-bold text-dcg-ink md:text-4xl">{job.title}</h1>
-        <p className="text-slate-600">
-          {job.location} · {job.employmentType}
+        <h1 className="text-4xl md:text-5xl leading-tight font-medium text-dcg-ink">{job.title}</h1>
+        <p className="text-dcg-slate">
+          {categoryMeta[job.category].label} · {job.location} · {job.employmentType}
           {salaryText ? ` · ${salaryText}` : ""}
         </p>
-        {job.closesAt ? <p className="text-sm text-slate-500">Applications close on {new Date(job.closesAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.</p> : null}
-        {job.summary ? <p className="text-lg text-slate-700">{job.summary}</p> : null}
+        {job.closesAt ? <p className="text-sm text-dcg-slate">Applications close on {new Date(job.closesAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.</p> : null}
+        {job.summary ? <p className="text-lg text-dcg-slate">{job.summary}</p> : null}
       </header>
 
       {job.responsibilities.length > 0 ? (
         <section className="space-y-3">
-          <h2 className="text-xl font-semibold text-dcg-ink">What you will do</h2>
-          <ul className="list-disc space-y-2 pl-5 text-slate-700">
+          <h2 className="text-xl font-medium text-dcg-ink">What you will do</h2>
+          <ul className="list-disc space-y-2 pl-5 text-dcg-slate">
             {job.responsibilities.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -129,8 +126,8 @@ export default async function JobPage({ params }: Params) {
 
       {job.requirements.length > 0 ? (
         <section className="space-y-3">
-          <h2 className="text-xl font-semibold text-dcg-ink">What we are looking for</h2>
-          <ul className="list-disc space-y-2 pl-5 text-slate-700">
+          <h2 className="text-xl font-medium text-dcg-ink">What we are looking for</h2>
+          <ul className="list-disc space-y-2 pl-5 text-dcg-slate">
             {job.requirements.map((item) => (
               <li key={item}>{item}</li>
             ))}

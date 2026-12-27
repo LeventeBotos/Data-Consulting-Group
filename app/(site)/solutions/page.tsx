@@ -29,9 +29,8 @@ export default function SolutionsIndexPage() {
   return (
     <div className="min-h-screen bg-white">
       <SubpageHero
-        eyebrow="DCG AI Platform"
-        title="Productized AI capabilities, tuned for your industry."
-        emphasis="Productized AI"
+        context="DCG AI Platform"
+        title="Productized AI capabilities, tuned for your industry"
         description="Choose a platform to see the accelerators, launch patterns, and operating model we bring to co-deliver value fast."
         actions={[
           {
@@ -48,7 +47,7 @@ export default function SolutionsIndexPage() {
       />
 
       <section className="dcg-section pb-16">
-        <BentoGrid className="mx-0 grid-cols-1 md:auto-rows-[16rem] md:grid-cols-2 lg:grid-cols-4">
+        <BentoGrid className="mx-0 grid-cols-1 md:auto-rows-[minmax(16rem,auto)] md:grid-cols-2 lg:grid-cols-4">
           {platformCards.map((card, index) => (
             <BentoGridItem
               key={card.href}
@@ -58,7 +57,7 @@ export default function SolutionsIndexPage() {
               title={<span className="text-dcg-ink">{card.title}</span>}
               description={
                 <div className="space-y-3">
-                  <p className="text-sm text-dcg-slate">{card.body}</p>
+                  <p className="text-base text-dcg-slate">{card.body}</p>
                   <Button asChild variant="secondary" size="sm">
                     <Link href={card.href}>Explore</Link>
                   </Button>
@@ -66,26 +65,17 @@ export default function SolutionsIndexPage() {
               }
               header={
                 <div
-                  className="flex items-center justify-between rounded-2xl p-4"
+                  className="h-3 shrink-0 rounded-full"
                   style={{
-                    background: `linear-gradient(135deg, rgba(${card.colors[0].join(",")},0.12), rgba(${card.colors[1].join(",")},0.18))`,
+                    background: `rgba(${card.colors[0].join(",")},0.25)`,
                   }}
-                >
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-dcg-slate">
-                    DCG AI Platform
-                  </span>
-                  <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-dcg-ink shadow-sm">
-                    {index + 1} / {platformCards.length}
-                  </span>
-                </div>
+                />
               }
-              icon={<div className="h-2 w-2 rounded-full bg-dcg-lightBlue" />}
             />
           ))}
         </BentoGrid>
       </section>
       <ContactCtaSection
-        eyebrow="Next step"
         title="Ready to activate one of these platforms?"
         description="We’ll scope the first release with clear success metrics and an operating model your teams can own."
         primaryLabel="Talk to our team"

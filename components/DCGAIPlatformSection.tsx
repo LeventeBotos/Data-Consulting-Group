@@ -83,28 +83,14 @@ function PlatformCanvasCard({
 
       {/* content */}
       <div className="relative z-20 flex h-full w-full flex-col justify-between rounded-2xl px-4 py-4 md:px-6 md:py-5 gap-2 lg:gap-6">
-        {/* icon row */}
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            {/* <AceternityIcon className="text-black" /> */}
-            <span className="text-[10px] font-medium uppercase tracking-[0.26em] text-neutral-600">
-              DCG AI PLATFORM
-            </span>
-          </div>
-          <span className=" text-[11px] uppercase tracking-[0.22em] text-neutral-500 inline">
-            Solution
-          </span>
-        </div>
-
         {/* text */}
         <div className="space-y-2 md:space-y-3">
           <h2
-            className="text-lg font-semibold text-black transition duration-200
-                       group-hover/canvas-card:-translate-y-1 md:text-2xl"
+            className="text-xl font-medium text-dcg-ink transition duration-200 group-hover/canvas-card:-translate-y-1"
           >
             {title}
           </h2>
-          <p className="max-w-3xl text-sm leading-relaxed text-neutral-700 md:text-[0.95rem]">
+          <p className="text-base max-w-3xl text-dcg-slate">
             {body}
           </p>
         </div>
@@ -113,22 +99,15 @@ function PlatformCanvasCard({
         <div className="mt-4 flex items-center justify-between gap-3">
           <Link
             href={href}
-            className="inline-flex items-center gap-2 text-sm font-medium text-black"
+            className="inline-flex items-center gap-2 text-sm font-medium text-dcg-ink"
           >
             Explore this capability
-            <motion.span
+            <span
               aria-hidden="true"
-              initial={{ x: 0 }}
-              animate={{ x: [0, 4, 0] }}
-              transition={{
-                duration: 1.3,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="inline-block"
+              className="inline-block transition-transform duration-200 group-hover/canvas-card:translate-x-1"
             >
               →
-            </motion.span>
+            </span>
           </Link>
         </div>
       </div>

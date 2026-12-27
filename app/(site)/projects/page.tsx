@@ -174,9 +174,8 @@ export default function ProjectsPage() {
   return (
     <div className="min-h-screen bg-white">
       <SubpageHero
-        eyebrow="Solutions & Projects"
+        context="Solutions & Projects"
         title="Delivery-focused project case studies"
-        emphasis="Delivery-focused"
         description="Each program combines strategy, implementation, and adoption to
             deliver measurable value. The case studies below show the challenge,
             execution pattern, and business outcomes."
@@ -196,7 +195,7 @@ export default function ProjectsPage() {
 
       <section className="dcg-section pb-20 pt-2">
         <div className="divide-y divide-slate-200 border-t border-slate-200">
-          {projects.map((project, index) => (
+          {projects.map((project) => (
             <article
               key={project.id}
               id={project.id}
@@ -205,30 +204,27 @@ export default function ProjectsPage() {
               <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
                 <div className="space-y-7">
                   <header className="space-y-3">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-dcg-slate">
-                      Case study {String(index + 1).padStart(2, "0")} ·{" "}
-                      {project.sector}
-                    </p>
-                    <h2 className="text-3xl font-semibold leading-tight text-dcg-ink md:text-4xl">
+                    <p className="text-sm text-dcg-slate">{project.sector}</p>
+                    <h2 className="text-3xl md:text-4xl leading-tight font-medium text-dcg-ink">
                       {project.title}
                     </h2>
-                    <p className="max-w-3xl text-base leading-8 text-dcg-slate">
+                    <p className="text-base max-w-3xl text-dcg-slate">
                       {project.summary}
                     </p>
                   </header>
 
                   <section className="space-y-4">
-                    <h3 className="text-base font-semibold text-dcg-ink">
+                    <h3 className="text-base font-medium text-dcg-ink">
                       Business context
                     </h3>
-                    <p className="text-sm leading-7 text-dcg-slate">
-                      <span className="font-semibold text-dcg-ink">
+                    <p className="text-base text-dcg-slate">
+                      <span className="font-medium text-dcg-ink">
                         Challenge.
                       </span>{" "}
                       {project.challenge}
                     </p>
-                    <p className="text-sm leading-7 text-dcg-slate">
-                      <span className="font-semibold text-dcg-ink">
+                    <p className="text-base text-dcg-slate">
+                      <span className="font-medium text-dcg-ink">
                         Approach.
                       </span>{" "}
                       {project.approach}
@@ -236,10 +232,10 @@ export default function ProjectsPage() {
                   </section>
 
                   <section className="space-y-4">
-                    <h3 className="text-base font-semibold text-dcg-ink">
+                    <h3 className="text-base font-medium text-dcg-ink">
                       Scope delivered
                     </h3>
-                    <ul className="list-disc space-y-2 pl-5 text-sm leading-7 text-dcg-slate">
+                    <ul className="text-base list-disc space-y-2 pl-5 text-dcg-slate">
                       {project.deliverables.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -262,7 +258,7 @@ export default function ProjectsPage() {
 
                 <aside className="rounded-xl border border-slate-200 bg-slate-50/70 p-6 md:p-7">
                   <div>
-                    <h3 className="text-base font-semibold text-dcg-ink">
+                    <h3 className="text-base font-medium text-dcg-ink">
                       Outcome snapshot
                     </h3>
                     <dl className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
@@ -271,10 +267,10 @@ export default function ProjectsPage() {
                           key={metric.label}
                           className="rounded-lg border border-slate-200 bg-white p-4"
                         >
-                          <dt className="text-xs uppercase tracking-[0.1em] text-dcg-slate">
+                          <dt className="text-sm text-dcg-slate">
                             {metric.label}
                           </dt>
-                          <dd className="mt-1 text-xl font-semibold text-dcg-ink">
+                          <dd className="mt-1 text-xl font-medium text-dcg-ink">
                             {metric.value}
                           </dd>
                         </div>
@@ -283,10 +279,10 @@ export default function ProjectsPage() {
                   </div>
 
                   <div className="mt-7">
-                    <h4 className="text-sm font-semibold text-dcg-ink">
+                    <h4 className="text-base font-medium text-dcg-ink">
                       Business impact
                     </h4>
-                    <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-dcg-slate">
+                    <ul className="text-base mt-3 list-disc space-y-2 pl-5 text-dcg-slate">
                       {project.impact.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -294,10 +290,10 @@ export default function ProjectsPage() {
                   </div>
 
                   <div className="mt-7">
-                    <h4 className="text-sm font-semibold text-dcg-ink">
+                    <h4 className="text-base font-medium text-dcg-ink">
                       Rollout
                     </h4>
-                    <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-7 text-dcg-slate">
+                    <ol className="text-base mt-3 list-decimal space-y-2 pl-5 text-dcg-slate">
                       {project.rollout.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -305,10 +301,10 @@ export default function ProjectsPage() {
                   </div>
 
                   <div className="mt-7">
-                    <h4 className="text-sm font-semibold text-dcg-ink">
+                    <h4 className="text-base font-medium text-dcg-ink">
                       Technology stack
                     </h4>
-                    <p className="mt-3 text-sm leading-7 text-dcg-slate">
+                    <p className="text-base mt-3 text-dcg-slate">
                       {project.technologies.join(" · ")}
                     </p>
                   </div>
@@ -320,7 +316,6 @@ export default function ProjectsPage() {
       </section>
 
       <ContactCtaSection
-        eyebrow="Next step"
         title="Planning a transformation program?"
         description="We build practical, production-ready data and AI programs with clear milestones and operating ownership."
         primaryLabel="Talk to our team"

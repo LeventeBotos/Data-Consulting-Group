@@ -190,7 +190,7 @@ export default function JobForm({ job }: { job?: Job }) {
 
       <aside className="lg:sticky lg:top-6 lg:self-start">
         <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Live preview</p>
-        <RoleCard role={preview} index={0} />
+        <RoleCard role={preview} />
       </aside>
     </div>
   );

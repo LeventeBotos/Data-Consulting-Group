@@ -682,11 +682,9 @@ export default function ContactPage() {
   return (
     <div className="flex flex-col bg-black min-h-screen">
       <SubpageHero
-        eyebrow="Contact"
+        context="Contact"
         title="Start a conversation with DCG"
-        emphasis="conversation"
         description="Tell us what you want to build and the outcomes you need. We'll reply with tailored next steps."
-        chips={[{ label: "AI + Data + Cloud" }, { label: "Global delivery" }]}
         nobottom
       />
 
@@ -702,18 +700,15 @@ export default function ContactPage() {
               }}
               aria-busy={status === "submitting"}
               aria-describedby="contact-form-status"
-              className="relative overflow-hidden rounded-3xl border border-white/10 text-white/30 p-6 shadow-xl"
+              className="relative overflow-hidden rounded-3xl border border-white/10 text-white p-6 shadow-xl"
             >
               <div className="absolute -top-20 right-0 h-40 w-40 rounded-full blur-3xl" />
               <div className="relative space-y-6">
                 <div className="space-y-2">
-                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-dcg-lightBlue">
-                    Project intake
-                  </p>
-                  <h2 className="text-2xl md:text-3xl text-white font-semibold">
+                  <h2 className="text-3xl md:text-4xl leading-tight text-white font-medium">
                     Tell us what you're building
                   </h2>
-                  <p className="text-sm text-dcg-slate">
+                  <p className="text-base text-white/70">
                     We'll route your note to the right expert and follow up with
                     a clear response.
                   </p>
@@ -779,7 +774,7 @@ export default function ContactPage() {
                           className={cn(
                             inputClassName,
                             "flex items-center justify-between gap-3 text-left",
-                            !selectedCountryOption && "text-dcg-slate",
+                            !selectedCountryOption && "text-white/70",
                           )}
                           aria-labelledby={countryLabelId}
                           aria-haspopup="listbox"
@@ -793,11 +788,11 @@ export default function ContactPage() {
                           disabled={status === "submitting"}
                         >
                           <span className="flex min-w-0 items-center gap-3">
-                            <span className="text-base leading-none">
-                              {selectedCountryOption
-                                ? getFlagEmoji(selectedCountryOption.code)
-                                : "🌐"}
-                            </span>
+                            {selectedCountryOption ? (
+                              <span className="text-base leading-none">
+                                {getFlagEmoji(selectedCountryOption.code)}
+                              </span>
+                            ) : null}
                             <span className="truncate">
                               {selectedCountryOption?.name ||
                                 "Select your country"}
@@ -815,7 +810,7 @@ export default function ContactPage() {
                           <div className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-30 overflow-hidden rounded-2xl border border-white/10 bg-black/95 shadow-2xl backdrop-blur-xl">
                             <div className="border-b border-white/10 p-3">
                               <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3">
-                                <Search className="h-4 w-4 shrink-0 text-dcg-slate" />
+                                <Search className="h-4 w-4 shrink-0 text-white/70" />
                                 <input
                                   id="country-search"
                                   ref={countrySearchRef}
@@ -837,7 +832,7 @@ export default function ContactPage() {
                                     resetStatus();
                                   }}
                                   onKeyDown={handleCountrySearchKeyDown}
-                                  className="h-11 w-full bg-transparent text-sm text-white placeholder:text-dcg-slate focus:outline-none"
+                                  className="h-11 w-full bg-transparent text-sm text-white placeholder:text-white/70 focus:outline-none"
                                   placeholder="Search country"
                                   autoComplete="off"
                                 />
@@ -890,7 +885,7 @@ export default function ContactPage() {
                                   );
                                 })
                               ) : (
-                                <div className="px-3 py-4 text-sm text-dcg-slate">
+                                <div className="px-3 py-4 text-sm text-white/70">
                                   No countries found.
                                 </div>
                               )}
@@ -962,11 +957,10 @@ export default function ContactPage() {
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                   <Button
                     type="submit"
-                    variant="primary"
+                    variant="primaryOnDark"
                     size="lg"
                     className="w-full md:w-auto"
                     disabled={status === "submitting"}
-                    showArrow={status !== "submitting"}
                   >
                     {status === "submitting"
                       ? "Sending..."
@@ -980,12 +974,12 @@ export default function ContactPage() {
                     role="status"
                     aria-live="polite"
                     aria-atomic="true"
-                    className={`text-xs ${
+                    className={`text-sm ${
                       status === "error"
                         ? "text-red-300"
                         : status === "submitted"
                           ? "text-emerald-300"
-                          : "text-dcg-slate"
+                          : "text-white/70"
                     }`}
                   >
                     {status === "submitting"
