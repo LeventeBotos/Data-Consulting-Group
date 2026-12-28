@@ -70,14 +70,14 @@ export default async function ServiceDetailPage({
         ]}
         // aside={
         //   <div className="dcg-card space-y-3">
-        //     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-dcg-lightGreen">
+        //     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-dcg-blue">
         //       Service snapshot
         //     </p>
         //     <p className="text-sm text-dcg-slate">{service.summary}</p>
         //     <ul className="space-y-2 text-sm text-dcg-ink">
         //       {service.highlights.slice(0, 3).map((item) => (
         //         <li key={item} className="flex gap-2">
-        //           <span className="mt-1 h-1.5 w-1.5 rounded-full bg-dcg-lightBlue" />
+        //           <span className="mt-1 h-1.5 w-1.5 rounded-full bg-slate-400" />
         //           <span>{item}</span>
         //         </li>
         //       ))}
@@ -95,7 +95,7 @@ export default async function ServiceDetailPage({
             <ul className="text-base mt-4 space-y-3 text-dcg-slate">
               {service.highlights.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-dcg-lightBlue" />
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-slate-400" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -108,7 +108,7 @@ export default async function ServiceDetailPage({
             <ul className="text-base mt-4 space-y-3 text-dcg-slate">
               {service.outcomes.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-dcg-lightGreen" />
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-slate-400" />
                   <span>{item}</span>
                 </li>
               ))}

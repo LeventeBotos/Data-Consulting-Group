@@ -47,7 +47,7 @@ const SuccessStories = () => {
           >
             <CardContainer className="w-full" containerClassName="w-full py-0">
               <CardBody className="group/card relative h-full w-full min-h-[260px] flex flex-col justify-between rounded-2xl border border-slate-200 bg-white/80 p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg">
-                {/* <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-dcg-lightBlue/15 via-white to-dcg-lightGreen/15 opacity-0 blur-sm transition duration-500 group-hover/card:opacity-100" /> */}
+                {/* <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-dcg-blue/15 via-white to-dcg-blue/15 opacity-0 blur-sm transition duration-500 group-hover/card:opacity-100" /> */}
 
                 <CardItem
                   translateZ={50}

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Layers } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { hexToRgb, platformBySlug, platforms } from "@/lib/platforms";
 import { Vortex } from "@/components/ui/vortex";
 import { Button } from "@/components/ui/button";
 import ContactCtaSection from "@/components/ContactCtaSection";
+import GradientButton from "@/components/solutions/GradientButton";
+import Outcomes from "@/components/solutions/Outcomes";
+import { ScrollText } from "@/components/solutions/scroll";
+import { solutionTheme } from "@/components/solutions/theme";
 
 type PageProps = {
   params: Promise<{
@@ -57,12 +60,6 @@ export async function generateMetadata({
     },
   };
 }
-
-const withAlpha = (rgb: [number, number, number], alpha: number) =>
-  `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
-
-const toRgb = (rgb: [number, number, number]) =>
-  `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
 
 const rgbToHue = ([r, g, b]: [number, number, number]) => {
   const nr = r / 255;
@@ -117,15 +114,14 @@ export default async function PlatformPage({ params }: PageProps) {
 
   const startColor = hexToRgb(platform.gradient.start);
   const endColor = hexToRgb(platform.gradient.end);
-  const accentTextColor = toRgb(endColor);
-  const accentBorderColor = withAlpha(startColor, 0.25);
+  const theme = solutionTheme(platform.gradient);
   const { baseHue: heroHue, rangeHue: heroHueRange } = hueRange(
     startColor,
     endColor,
   );
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col" style={theme}>
       <section className="relative overflow-hidden">
         <Vortex
           backgroundColor="#ffffff"
@@ -150,13 +146,7 @@ export default async function PlatformPage({ params }: PageProps) {
                 </div>
 
                 <div className="flex w-full flex-col md:flex-row gap-2 md:gap-4 justify-center lg:justify-start">
-                  <Button
-                    asChild
-                    variant="primary"
-                    size="lg"
-                  >
-                    <Link href="/contact">Book a working session</Link>
-                  </Button>
+                  <GradientButton href="/contact">Book a working session</GradientButton>
                   <Button
                     asChild
                     variant="secondary"
@@ -220,177 +210,122 @@ export default async function PlatformPage({ params }: PageProps) {
         </Vortex>
       </section>
 
-      <section className="dcg-section py-12 md:py-16 space-y-8">
-        <div className="max-w-3xl space-y-2">
-          <h2 className="text-3xl md:text-4xl leading-tight font-medium text-dcg-ink">
-            Outcome targets
-          </h2>
-          <p className="text-dcg-slate">
-            The value we design for from day one, paired with measurement that
-            proves it.
-          </p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {platform.outcomes.map((outcome) => (
-            <div
-              key={outcome.title}
-              className="flex h-full flex-col justify-between rounded-3xl border bg-white p-5 shadow-sm"
-              style={{ borderColor: accentBorderColor }}
-            >
-              <div className="flex items-center gap-2 text-xl font-medium text-dcg-ink">
-                <CheckCircle2
-                  className="h-5 w-5 shrink-0"
-                  style={{ color: accentTextColor }}
-                />
-                {outcome.title}
+      <Outcomes slug={platform.slug} outcomes={platform.outcomes} />
+
+      <section className="bg-dcg-sand">
+        <div className="dcg-section py-16 md:py-24">
+          <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <h2 className="text-3xl md:text-4xl leading-tight font-medium text-dcg-ink">
+              What we build and run together
+            </h2>
+            <p className="max-w-xl text-lg text-dcg-slate">
+              Pre-built components plus your stack. We wire in the data,
+              guardrails, and human workflows that make AI reliable.
+            </p>
+          </div>
+
+          <div className="mt-12 border-b border-slate-200">
+            {platform.capabilities.map((capability) => (
+              <div
+                key={capability.title}
+                className="relative grid gap-x-16 gap-y-4 border-t border-slate-200 py-8 before:absolute before:-top-px before:left-0 before:h-0.5 before:w-24 before:bg-[image:var(--gradient)] md:py-10 lg:grid-cols-2"
+              >
+                <h3 className="text-2xl font-medium leading-tight text-dcg-ink">
+                  {capability.title}
+                </h3>
+                <ul className="space-y-3">
+                  {capability.points.map((point) => (
+                    <li key={point} className="text-lg text-dcg-slate">
+                      {point}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="text-base mt-3 text-dcg-slate">
-                {outcome.description}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="dcg-section py-12 md:py-16 space-y-8">
-        <div className="max-w-3xl space-y-2">
-          <h2 className="text-3xl md:text-4xl leading-tight font-medium text-dcg-ink">
-            What we build and run together
-          </h2>
-          <p className="text-dcg-slate">
-            Pre-built components plus your stack. We wire in the data,
-            guardrails, and human workflows that make AI reliable.
-          </p>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {platform.capabilities.map((capability) => (
-            <div
-              key={capability.title}
-              className="flex h-full flex-col gap-3 rounded-3xl border bg-white p-5 shadow-md"
-              style={{ borderColor: accentBorderColor }}
-            >
-              <div className="flex items-center gap-2 text-xl font-medium text-dcg-ink">
-                <Layers
-                  className="h-5 w-5 shrink-0"
-                  style={{ color: accentTextColor }}
-                />
-                {capability.title}
-              </div>
-              <ul className="text-base space-y-2 text-dcg-slate">
-                {capability.points.map((point) => (
-                  <li key={point} className="flex gap-2">
-                    <span
-                      className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full"
-                      style={{
-                        background: withAlpha(startColor, 0.6),
-                      }}
-                    />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="dcg-section py-12 md:py-16 space-y-8">
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div
-            className="rounded-3xl border bg-white p-6 shadow-md"
-            style={{ borderColor: accentBorderColor }}
-          >
-            <div
-              className="flex items-center gap-2 text-xl font-medium text-dcg-ink"
-            >
-              <ArrowRight
-                className="h-5 w-5 shrink-0"
-                style={{ color: accentTextColor }}
-              />
+      <section className="bg-black text-white">
+        <div className="dcg-section grid gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="text-3xl md:text-4xl leading-tight font-medium">
               Launch patterns
-            </div>
-            <p className="text-base mt-2 text-dcg-slate">
+            </h2>
+            <p className="mt-3 max-w-md text-lg text-white/75">
               Examples we can stand up first to prove value, then scale with
               your teams.
             </p>
-            <ul className="text-base mt-4 space-y-3 text-dcg-slate">
-              {platform.launches.map((launch) => (
-                <li key={launch} className="flex gap-3">
-                  <span
-                    className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full"
-                    style={{
-                      background: withAlpha(endColor, 0.65),
-                    }}
-                  />
-                  <span>{launch}</span>
-                </li>
-              ))}
-            </ul>
+            <span
+              aria-hidden
+              className="mt-8 block h-0.5 w-24 bg-[image:var(--gradient)]"
+            />
           </div>
+          <ul className="divide-y divide-white/20 border-y border-white/20">
+            {platform.launches.map((launch) => (
+              <li key={launch} className="py-6 text-xl leading-snug">
+                <ScrollText>{launch}</ScrollText>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-          <div
-            className="rounded-3xl border bg-white p-6 shadow-md"
-            style={{ borderColor: accentBorderColor }}
-          >
-            <div
-              className="flex items-center gap-2 text-xl font-medium text-dcg-ink"
-            >
-              <CheckCircle2
-                className="h-5 w-5 shrink-0"
-                style={{ color: accentTextColor }}
-              />
-              Operating model & enablement
-            </div>
-            <p className="text-base mt-2 text-dcg-slate">
-              How we keep the platform safe, transparent, and easy for teams to
-              extend.
-            </p>
-            <ul className="text-base mt-4 space-y-3 text-dcg-slate">
-              {platform.enablers.map((enabler) => (
-                <li key={enabler} className="flex gap-3">
-                  <span
-                    className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full"
-                    style={{
-                      background: withAlpha(startColor, 0.65),
-                    }}
-                  />
-                  <span>{enabler}</span>
+      <section className="dcg-section grid gap-12 py-16 md:py-24 lg:grid-cols-[7fr_4fr] lg:gap-20">
+        <div>
+          <h2 className="text-3xl md:text-4xl leading-tight font-medium text-dcg-ink">
+            Operating model & enablement
+          </h2>
+          <p className="mt-3 max-w-xl text-lg text-dcg-slate">
+            How we keep the platform safe, transparent, and easy for teams to
+            extend.
+          </p>
+          <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {platform.enablers.map((enabler) => {
+              const [label, detail] = enabler.split(": ");
+              return (
+                <li
+                  key={enabler}
+                  className="border-t border-slate-300 pt-4 text-lg text-dcg-ink"
+                >
+                  {detail ? (
+                    <>
+                      <span className="block font-medium">{label}</span>
+                      <span className="text-dcg-slate">
+                        {detail.charAt(0).toUpperCase() + detail.slice(1)}
+                      </span>
+                    </>
+                  ) : (
+                    enabler
+                  )}
                 </li>
-              ))}
-            </ul>
+              );
+            })}
+          </ul>
+        </div>
 
-            <div
-              className="mt-5 rounded-2xl border bg-dcg-sand/60 p-4"
-              style={{ borderColor: accentBorderColor }}
-            >
-              <p className="text-base font-medium text-dcg-ink">
-                Signals we instrument
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {platform.signals.map((signal) => (
-                  <span
-                    key={signal}
-                    className="rounded-full border px-3 py-1 text-sm font-medium text-dcg-ink"
-                    style={{
-                      borderColor: withAlpha(endColor, 0.35),
-                      background: withAlpha(endColor, 0.1),
-                    }}
-                  >
-                    {signal}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+        <div className="relative self-start pt-6 before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-[image:var(--gradient)]">
+          <h3 className="text-2xl font-medium leading-tight text-dcg-ink">
+            Signals we instrument
+          </h3>
+          <ul className="mt-6 space-y-4">
+            {platform.signals.map((signal) => (
+              <li key={signal} className="flex gap-3 text-lg text-dcg-ink">
+                <span
+                  aria-hidden
+                  className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[image:var(--gradient)]"
+                />
+                {signal}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <ContactCtaSection
         title="Plan the first six weeks with us"
         description="We co-deliver with your teams, leave behind the runbooks, and stay long enough to make sure the value sticks."
-        primaryLabel="Schedule a call"
-        primaryHref="/contact"
+        primaryAction={<GradientButton href="/contact">Schedule a call</GradientButton>}
         secondaryLabel="Explore our services"
         secondaryHref="/services"
       />

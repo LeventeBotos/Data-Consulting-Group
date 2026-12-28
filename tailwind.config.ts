@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss"
+import { BRAND_BLUE } from "./lib/brand"
 
 const config = {
     darkMode: ["class"],
@@ -22,11 +23,11 @@ const config = {
   		colors: {
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
-  			ring: 'hsl(var(--ring))',
+  			ring: BRAND_BLUE,
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			primary: {
-  				DEFAULT: '#009ACA',
+  				DEFAULT: BRAND_BLUE,
   				foreground: '#ffffff'
   			},
   			secondary: {
@@ -54,10 +55,7 @@ const config = {
   				foreground: 'hsl(var(--card-foreground))'
   			},
   			dcg: {
-  				blue: '#0A4C8A',
-  				lightBlue: '#009ACA',
-  				lightGreen: '#00CACA',
-  				darkGreen: '#0F3D2E',
+  				blue: BRAND_BLUE,
   				sand: '#F5F7FA',
   				ink: '#0F172A',
   				slate: '#4B5563'

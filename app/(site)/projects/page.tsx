@@ -1,184 +1,279 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import SubpageHero from "@/components/SubpageHero";
 import ContactCtaSection from "@/components/ContactCtaSection";
+import Scene from "@/components/projects/Scene";
+import { cn } from "@/lib/utils";
 
 type Project = {
   id: string;
-  title: string;
   sector: string;
+  title: string;
   summary: string;
-  challenge: string;
-  approach: string;
-  impact: string[];
-  deliverables: string[];
-  technologies: string[];
-  rollout: string[];
+  problem: string;
+  work: string;
+  result: string;
   metrics: { label: string; value: string }[];
-  detailsHref?: string;
-  detailsLabel?: string;
 };
 
-const projects: Project[] = [
-  {
-    id: "retail-ai",
-    title: "Retail AI: Demand Forecasting & Dynamic Pricing",
-    sector: "Consumer Retail",
-    summary:
-      "A production-ready pricing and demand engine for fresh goods, designed to cut waste while preserving margin and sell-through.",
-    challenge:
-      "Store teams were balancing short shelf life products with volatile demand, while planning decisions were still based on fragmented spreadsheets and delayed reporting.",
-    approach:
-      "We built context-aware forecasting models, near-expiry pricing automation, and store-level replenishment guidance with event and demographic signals in the loop.",
-    impact: [
-      "Lowered avoidable waste on perishable inventory.",
-      "Improved promotion timing and markdown effectiveness.",
-      "Raised confidence in import and replenishment planning.",
-    ],
-    deliverables: [
-      "Demand and markdown optimization models",
-      "Store segmentation and local event signal pipelines",
-      "Ops dashboard for planners, category teams, and buyers",
-    ],
-    technologies: [
-      "Time-series forecasting",
-      "Price optimization",
-      "Data pipelines",
-      "MLOps",
-    ],
-    rollout: [
-      "Pilot in selected high-variance stores",
-      "Calibrated pricing guardrails with category leaders",
-      "Expanded by region after KPI stabilization",
-    ],
-    metrics: [
-      { label: "Pilot duration", value: "10 weeks" },
-      { label: "Planning cadence", value: "Daily" },
-      { label: "Decision latency", value: "< 4 hrs" },
-    ],
-  },
-  {
-    id: "knowledge-graph-digital-twins",
-    title: "Knowledge Graphs & Digital Twins",
-    sector: "Industrial Operations",
-    summary:
-      "A graph-native operational model that unifies assets, events, and relationships, enabling richer diagnostics and AI-ready context retrieval.",
-    challenge:
-      "Operational knowledge lived across disconnected systems, making root-cause analysis slow and reducing confidence in predictive maintenance decisions.",
-    approach:
-      "We designed entity-relationship ontologies, linked cross-system semantics, and exposed digital twin views with graph-backed context for RAG workflows.",
-    impact: [
-      "Created one connected operational source of truth.",
-      "Reduced investigation time for complex incidents.",
-      "Enabled reusable context for future agent workflows.",
-    ],
-    deliverables: [
-      "Domain ontology and entity mapping framework",
-      "Knowledge graph ingestion and governance layer",
-      "Digital twin views for operational monitoring",
-    ],
-    technologies: [
-      "Knowledge graphs",
-      "Semantic search",
-      "RAG architecture",
-      "Digital twins",
-    ],
-    rollout: [
-      "Modeled priority assets and dependencies",
-      "Connected telemetry and maintenance records",
-      "Launched graph APIs for ops and AI teams",
-    ],
-    metrics: [
-      { label: "Entities modeled", value: "10M+" },
-      { label: "Relations mapped", value: "50M+" },
-      { label: "Query response", value: "< 100 ms" },
-    ],
-  },
-  {
-    id: "cloud-data-platform",
-    title: "Cloud Migration & Data Platform Modernization",
-    sector: "Enterprise Platform",
-    summary:
-      "A secure cloud data foundation that replaced a brittle legacy estate and accelerated analytics and AI product delivery.",
-    challenge:
-      "Legacy systems were creating delays in data availability, inconsistent governance, and high friction between engineering and business analytics teams.",
-    approach:
-      "We delivered a modern lakehouse architecture, real-time ingestion, and governed access layers designed for both BI and AI workloads.",
-    impact: [
-      "Accelerated experimentation across product and analytics teams.",
-      "Improved governance and observability across environments.",
-      "Enabled scalable pathways from dashboards to AI use cases.",
-    ],
-    deliverables: [
-      "Cloud-native lakehouse and ingestion framework",
-      "Role-based data access and governance model",
-      "Monitoring, lineage, and cost-optimization controls",
-    ],
-    technologies: [
-      "Cloud data platforms",
-      "Streaming ingestion",
-      "Data governance",
-      "Observability",
-    ],
-    rollout: [
-      "Migrated critical domains and reporting dependencies",
-      "Introduced quality checks and lineage traceability",
-      "Scaled usage to regional teams and product squads",
-    ],
-    metrics: [
-      { label: "Core domains migrated", value: "18" },
-      { label: "Pipeline reliability", value: "99.9%" },
-      { label: "Release cycle", value: "2x faster" },
-    ],
-  },
-  {
-    id: "smart-manufacturing",
-    title: "Smart Manufacturing: Predictive Maintenance & Optimization",
-    sector: "Manufacturing",
-    summary:
-      "A plant-scale optimization program combining machine telemetry, quality signals, and AI recommendations to reduce downtime and stabilize throughput.",
-    challenge:
-      "Production teams were facing unplanned line stoppages, variable product quality, and fragmented visibility across maintenance, process, and quality systems.",
-    approach:
-      "We unified sensor and MES data, deployed failure-risk and yield models, and introduced operator-facing guidance for maintenance windows and process parameter tuning.",
-    impact: [
-      "Reduced unplanned downtime on critical production lines.",
-      "Improved first-pass yield and scrap visibility by shift.",
-      "Enabled faster, data-backed maintenance planning decisions.",
-    ],
-    deliverables: [
-      "Unified manufacturing data model across OT and IT systems",
-      "Predictive maintenance and yield optimization model suite",
-      "Plant operations cockpit for engineering and maintenance teams",
-    ],
-    technologies: [
-      "Industrial IoT",
-      "Predictive maintenance",
-      "Computer vision QA",
-      "MLOps",
-    ],
-    rollout: [
-      "Prioritized bottleneck assets and failure modes",
-      "Validated model guidance with plant and reliability engineers",
-      "Scaled deployment to additional lines after KPI lift",
-    ],
-    metrics: [
-      { label: "Lines covered", value: "12" },
-      { label: "Downtime reduction", value: "22%" },
-      { label: "First-pass yield gain", value: "+8.5%" },
-    ],
-  },
-];
+const retail: Project = {
+  id: "retail-ai",
+  sector: "Consumer Retail",
+  title: "Demand forecasting and dynamic pricing",
+  summary: "Prices for fresh goods follow demand and shelf life, so less is wasted.",
+  problem:
+    "Store teams planned short-life products from scattered spreadsheets and late reports, while demand kept changing.",
+  work:
+    "Models forecast demand for each store using local events and demographics, then lower prices as products near expiry. Planners and buyers see it all in one dashboard.",
+  result:
+    "Less fresh stock is wasted, markdowns are better timed, and teams are more confident when they plan imports and replenishment.",
+  metrics: [
+    { label: "Pilot duration", value: "10 weeks" },
+    { label: "Planning cadence", value: "Daily" },
+    { label: "Decision latency", value: "< 4 hrs" },
+  ],
+};
+
+const graph: Project = {
+  id: "knowledge-graph-digital-twins",
+  sector: "Industrial Operations",
+  title: "Knowledge graphs and digital twins",
+  summary:
+    "Assets, events and maintenance records in one model, so incidents take less time to investigate.",
+  problem:
+    "Operational knowledge was spread across separate systems. Finding the root cause of a fault was slow, and maintenance predictions were hard to trust.",
+  work:
+    "We modeled the key assets and how they depend on each other, then connected telemetry and maintenance records in a knowledge graph. Digital twin views show it to the operations team.",
+  result:
+    "Complex incidents take less time to investigate. The same graph also gives AI tools the context they need.",
+  metrics: [
+    { label: "Entities modeled", value: "10M+" },
+    { label: "Relations mapped", value: "50M+" },
+    { label: "Query response", value: "< 100 ms" },
+  ],
+};
+
+const cloud: Project = {
+  id: "cloud-data-platform",
+  sector: "Enterprise Platform",
+  title: "Cloud data platform",
+  summary: "One secure platform for analytics and AI, in place of legacy systems.",
+  problem:
+    "Data arrived late, access rules differed between systems, and engineers and analysts struggled to work together.",
+  work:
+    "We built a cloud lakehouse with real-time ingestion and role-based access. Quality checks, lineage and cost controls are part of the platform.",
+  result:
+    "Product and analytics teams can test ideas sooner, and dashboards and AI products use the same governed data.",
+  metrics: [
+    { label: "Core domains migrated", value: "18" },
+    { label: "Pipeline reliability", value: "99.9%" },
+    { label: "Release cycle", value: "2x faster" },
+  ],
+};
+
+const factory: Project = {
+  id: "smart-manufacturing",
+  sector: "Manufacturing",
+  title: "Predictive maintenance",
+  summary: "Machine data shows which line needs attention before it stops.",
+  problem:
+    "Lines stopped without warning and quality varied. Maintenance, process and quality data sat in different systems.",
+  work:
+    "We joined sensor and production data, then trained models for failure risk and yield. Operators get guidance on when to service a machine and how to tune it.",
+  result:
+    "Critical lines have fewer unplanned stops, and engineers plan maintenance from data. Scrap is visible for every shift.",
+  metrics: [
+    { label: "Downtime reduction", value: "22%" },
+    { label: "First-pass yield gain", value: "+8.5%" },
+    { label: "Lines covered", value: "12" },
+  ],
+};
+
+type PartProps = { project: Project; dark?: boolean; className?: string };
+
+function Intro({ project, dark, className }: PartProps) {
+  const body = dark ? "text-white/70" : "text-dcg-slate";
+  return (
+    <header className={className}>
+      <p className={cn("text-base", body)}>{project.sector}</p>
+      <h2
+        className={cn(
+          "mt-4 text-balance text-4xl font-medium leading-tight md:text-6xl md:leading-none",
+          dark ? "text-white" : "text-dcg-ink",
+        )}
+      >
+        {project.title}
+      </h2>
+      <p className={cn("mt-6 max-w-xl text-lg", body)}>{project.summary}</p>
+    </header>
+  );
+}
+
+/** The three parts of a project. The class name decides how they are arranged. */
+function Story({
+  project,
+  dark,
+  className,
+  partClassName,
+}: PartProps & { partClassName?: string }) {
+  const parts = [
+    { title: "The problem", text: project.problem },
+    { title: "What we built", text: project.work },
+    { title: "What changed", text: project.result },
+  ];
+  return (
+    <div className={className}>
+      {parts.map((part) => (
+        <section key={part.title} className={partClassName}>
+          <h3
+            className={cn(
+              "text-xl font-medium",
+              dark ? "text-white" : "text-dcg-ink",
+            )}
+          >
+            {part.title}
+          </h3>
+          <p
+            className={cn(
+              "mt-4 max-w-xl text-lg",
+              dark ? "text-white/70" : "text-dcg-slate",
+            )}
+          >
+            {part.text}
+          </p>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function Metrics({ project, dark, className }: PartProps) {
+  return (
+    <dl className={cn("grid grid-cols-3 gap-4 md:gap-16", className)}>
+      {project.metrics.map((metric) => (
+        <div key={metric.label} className="flex flex-col-reverse justify-end">
+          <dt
+            className={cn(
+              "mt-2 text-sm md:text-base",
+              dark ? "text-white/70" : "text-dcg-slate",
+            )}
+          >
+            {metric.label}
+          </dt>
+          <dd
+            className={cn(
+              "whitespace-nowrap text-xl font-medium tabular-nums sm:text-4xl lg:text-5xl",
+              dark ? "text-white" : "text-dcg-ink",
+            )}
+          >
+            {metric.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** White. Title and text come first, then the diagram. */
+function CloudSection() {
+  return (
+    <article id={cloud.id} className="bg-white py-24 md:py-44">
+      <div className="dcg-section space-y-20 md:space-y-32">
+        <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
+          <Intro project={cloud} />
+          <Story project={cloud} className="space-y-14 lg:space-y-16" />
+        </div>
+        <Scene visual="platform" height="h-[26rem] md:h-[30rem]" />
+        <Metrics project={cloud} />
+      </div>
+    </article>
+  );
+}
+
+/** Black. The seven-day chart takes the full width of the page. */
+function RetailSection() {
+  return (
+    <article id={retail.id} className="bg-black py-24 md:py-44">
+      <div className="dcg-section space-y-20 md:space-y-32">
+        <Intro project={retail} dark className="max-w-4xl" />
+        <Scene visual="retail" dark height="h-[26rem] md:h-[34rem]" />
+        <Story
+          project={retail}
+          dark
+          className="grid gap-14 lg:grid-cols-3 lg:gap-16"
+        />
+        <Metrics project={retail} dark />
+      </div>
+    </article>
+  );
+}
+
+/** White. The graph stays in view while the text scrolls past it. */
+function GraphSection() {
+  return (
+    <article id={graph.id} className="bg-white py-24 md:py-44">
+      <div className="dcg-section space-y-20 md:space-y-32">
+        <Intro project={graph} className="max-w-4xl" />
+        <div className="grid gap-20 lg:grid-cols-[2fr_3fr] lg:gap-24">
+          <div className="lg:order-last">
+            <div className="lg:sticky lg:top-28">
+              <Scene visual="graph" height="h-[26rem] lg:h-[30rem]" />
+            </div>
+          </div>
+          <Story
+            project={graph}
+            className="space-y-14 lg:space-y-32 lg:py-16"
+          />
+        </div>
+        <Metrics project={graph} />
+      </div>
+    </article>
+  );
+}
+
+/** Black. The signals run to the window edge, followed by the main result. */
+function FactorySection() {
+  const [main, ...others] = factory.metrics;
+  return (
+    <article id={factory.id} className="bg-black py-24 md:py-44">
+      <div className="dcg-section">
+        <Intro project={factory} dark className="max-w-4xl" />
+      </div>
+      <div className="mt-20 md:mt-32">
+        <Scene visual="lines" dark bleed height="h-96 md:h-[32rem]" />
+      </div>
+      <div className="dcg-section mt-20 space-y-20 md:mt-32 md:space-y-32">
+        <div className="grid gap-14 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-24">
+          <dl>
+            <div className="flex flex-col-reverse">
+              <dt className="mt-4 text-lg text-white/70">{main.label}</dt>
+              <dd className="text-[8rem] font-medium leading-none tracking-tight text-white md:text-[15rem]">
+                {main.value}
+              </dd>
+            </div>
+          </dl>
+          <Metrics
+            project={{ ...factory, metrics: others }}
+            dark
+            className="grid-cols-2"
+          />
+        </div>
+        <Story
+          project={factory}
+          dark
+          className="space-y-14 lg:space-y-20"
+          partClassName="lg:grid lg:grid-cols-[3fr_2fr] lg:gap-24 lg:[&>p]:mt-0"
+        />
+      </div>
+    </article>
+  );
+}
 
 export default function ProjectsPage() {
   return (
     <div className="min-h-screen bg-white">
       <SubpageHero
         context="Solutions & Projects"
-        title="Delivery-focused project case studies"
-        description="Each program combines strategy, implementation, and adoption to
-            deliver measurable value. The case studies below show the challenge,
-            execution pattern, and business outcomes."
+        title="Four projects, from first pilot to daily operations"
+        description="What we built in cloud, retail, industry and manufacturing."
         actions={[
           {
             label: "Start a project",
@@ -193,127 +288,10 @@ export default function ProjectsPage() {
         ]}
       />
 
-      <section className="dcg-section pb-20 pt-2">
-        <div className="divide-y divide-slate-200 border-t border-slate-200">
-          {projects.map((project) => (
-            <article
-              key={project.id}
-              id={project.id}
-              className="py-12 md:py-16"
-            >
-              <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-                <div className="space-y-7">
-                  <header className="space-y-3">
-                    <p className="text-sm text-dcg-slate">{project.sector}</p>
-                    <h2 className="text-3xl md:text-4xl leading-tight font-medium text-dcg-ink">
-                      {project.title}
-                    </h2>
-                    <p className="text-base max-w-3xl text-dcg-slate">
-                      {project.summary}
-                    </p>
-                  </header>
-
-                  <section className="space-y-4">
-                    <h3 className="text-base font-medium text-dcg-ink">
-                      Business context
-                    </h3>
-                    <p className="text-base text-dcg-slate">
-                      <span className="font-medium text-dcg-ink">
-                        Challenge.
-                      </span>{" "}
-                      {project.challenge}
-                    </p>
-                    <p className="text-base text-dcg-slate">
-                      <span className="font-medium text-dcg-ink">
-                        Approach.
-                      </span>{" "}
-                      {project.approach}
-                    </p>
-                  </section>
-
-                  <section className="space-y-4">
-                    <h3 className="text-base font-medium text-dcg-ink">
-                      Scope delivered
-                    </h3>
-                    <ul className="text-base list-disc space-y-2 pl-5 text-dcg-slate">
-                      {project.deliverables.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </section>
-
-                  <div className="flex flex-wrap gap-3 pt-1">
-                    <Button asChild variant="primary" size="lg">
-                      <Link href="/contact">Discuss a similar project</Link>
-                    </Button>
-                    {project.detailsHref ? (
-                      <Button asChild variant="secondary" size="lg">
-                        <Link href={project.detailsHref}>
-                          {project.detailsLabel ?? "View project details"}
-                        </Link>
-                      </Button>
-                    ) : null}
-                  </div>
-                </div>
-
-                <aside className="rounded-xl border border-slate-200 bg-slate-50/70 p-6 md:p-7">
-                  <div>
-                    <h3 className="text-base font-medium text-dcg-ink">
-                      Outcome snapshot
-                    </h3>
-                    <dl className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-                      {project.metrics.map((metric) => (
-                        <div
-                          key={metric.label}
-                          className="rounded-lg border border-slate-200 bg-white p-4"
-                        >
-                          <dt className="text-sm text-dcg-slate">
-                            {metric.label}
-                          </dt>
-                          <dd className="mt-1 text-xl font-medium text-dcg-ink">
-                            {metric.value}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-
-                  <div className="mt-7">
-                    <h4 className="text-base font-medium text-dcg-ink">
-                      Business impact
-                    </h4>
-                    <ul className="text-base mt-3 list-disc space-y-2 pl-5 text-dcg-slate">
-                      {project.impact.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-7">
-                    <h4 className="text-base font-medium text-dcg-ink">
-                      Rollout
-                    </h4>
-                    <ol className="text-base mt-3 list-decimal space-y-2 pl-5 text-dcg-slate">
-                      {project.rollout.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ol>
-                  </div>
-
-                  <div className="mt-7">
-                    <h4 className="text-base font-medium text-dcg-ink">
-                      Technology stack
-                    </h4>
-                    <p className="text-base mt-3 text-dcg-slate">
-                      {project.technologies.join(" · ")}
-                    </p>
-                  </div>
-                </aside>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <CloudSection />
+      <RetailSection />
+      <GraphSection />
+      <FactorySection />
 
       <ContactCtaSection
         title="Planning a transformation program?"
@@ -322,6 +300,7 @@ export default function ProjectsPage() {
         primaryHref="/contact"
         secondaryLabel="Explore services"
         secondaryHref="/services"
+        className="border-t-0 pt-16 md:pt-20"
       />
     </div>
   );

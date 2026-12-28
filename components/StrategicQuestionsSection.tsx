@@ -94,7 +94,7 @@ export default function StrategicQuestionsSection() {
           </div>
 
           <motion.div
-            className="absolute bottom-0 left-0 right-0 h-1 bg-dcg-lightBlue"
+            className="absolute bottom-0 left-0 right-0 h-1 bg-dcg-ink"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 4, ease: "linear" }}

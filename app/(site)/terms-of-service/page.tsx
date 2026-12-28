@@ -30,14 +30,14 @@ export default function TermsOfServicePage() {
               These terms should be read together with our{" "}
               <Link
                 href="/privacy-policy"
-                className="font-medium text-dcg-lightBlue hover:underline"
+                className="font-medium text-dcg-blue hover:underline"
               >
                 Privacy Policy
               </Link>
               ,{" "}
               <Link
                 href="/cookie-policy"
-                className="font-medium text-dcg-lightBlue hover:underline"
+                className="font-medium text-dcg-blue hover:underline"
               >
                 Cookie Policy
               </Link>
@@ -122,7 +122,7 @@ export default function TermsOfServicePage() {
               Data Consulting Group Ltd, BR4 9NG, England. Email:{" "}
               <a
                 href="mailto:info@dataconsulting-group.com"
-                className="font-medium text-dcg-lightBlue hover:underline"
+                className="font-medium text-dcg-blue hover:underline"
               >
                 info@dataconsulting-group.com
               </a>

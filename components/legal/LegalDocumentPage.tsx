@@ -73,7 +73,7 @@ export default function LegalDocumentPage({
                   ))}
 
                   {section.bullets?.length ? (
-                    <ul className="text-base mt-4 list-disc space-y-2 pl-5 text-dcg-slate">
+                    <ul className="text-base mt-4 list-disc space-y-2 pl-5 text-dcg-slate marker:text-slate-400">
                       {section.bullets.map((bullet, index) => (
                         <li key={`${section.title}-bullet-${index}`}>
                           {bullet}
@@ -91,7 +91,7 @@ export default function LegalDocumentPage({
                   href={pdfHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-medium text-dcg-lightBlue hover:underline"
+                  className="text-sm font-medium text-dcg-blue hover:underline"
                 >
                   {pdfLabel}
                 </a>

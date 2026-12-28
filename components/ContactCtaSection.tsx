@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -9,6 +10,8 @@ type ContactCtaSectionProps = {
   primaryHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
+  /** Replaces the standard primary button. */
+  primaryAction?: ReactNode;
   className?: string;
 };
 
@@ -19,6 +22,7 @@ export default function ContactCtaSection({
   primaryHref = "/contact",
   secondaryLabel = "Explore services",
   secondaryHref = "/services",
+  primaryAction,
   className,
 }: ContactCtaSectionProps) {
   return (
@@ -36,9 +40,11 @@ export default function ContactCtaSection({
           <p className="max-w-2xl text-dcg-slate">{description}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button asChild variant="primary" size="lg">
-            <Link href={primaryHref}>{primaryLabel}</Link>
-          </Button>
+          {primaryAction ?? (
+            <Button asChild variant="primary" size="lg">
+              <Link href={primaryHref}>{primaryLabel}</Link>
+            </Button>
+          )}
           <Button asChild variant="secondary" size="lg">
             <Link href={secondaryHref}>{secondaryLabel}</Link>
           </Button>

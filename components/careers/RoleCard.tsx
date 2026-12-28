@@ -35,7 +35,7 @@ export default function RoleCard({
       </CardHeader>
 
       <CardContent>
-        <ul className="list-disc space-y-2 pl-5 text-base text-dcg-slate marker:text-zinc-400">
+        <ul className="list-disc space-y-2 pl-5 text-base text-dcg-slate marker:text-slate-400">
           {role.responsibilities.map((item) => (
             <li key={item}>{item}</li>
           ))}

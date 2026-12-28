@@ -271,7 +271,7 @@ export default function IndustriesScrollRail({
 
                   <div className=" h-[1] overflow-hidden rounded-full bg-black/10">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-dcg-lightBlue to-dcg-lightGreen"
+                      className="h-full rounded-full bg-gradient-to-r from-dcg-blue to-dcg-blue"
                       style={{ width: `${clamp(progress, 0, 1) * 100}%` }}
                     />
                   </div>
@@ -291,7 +291,7 @@ export default function IndustriesScrollRail({
           <div className="mx-auto w-full max-w-6xl">
             <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-black/10">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-dcg-lightBlue to-dcg-lightGreen"
+                className="h-full rounded-full bg-gradient-to-r from-dcg-blue to-dcg-blue"
                 style={{ width: `${clamp(progress, 0, 1) * 100}%` }}
               />
             </div>
@@ -308,7 +308,7 @@ export default function IndustriesScrollRail({
                     className={cn(
                       "rounded-full border px-3 py-2 text-left text-xs font-semibold transition-colors",
                       isActive
-                        ? "border-dcg-lightBlue/45 bg-dcg-lightBlue/10 text-dcg-ink"
+                        ? "border-dcg-blue/45 bg-dcg-blue/10 text-dcg-ink"
                         : "border-black/10 bg-white/85 text-dcg-slate hover:bg-white",
                     )}
                     aria-label={`Jump to ${item.title}`}

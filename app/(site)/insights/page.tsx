@@ -60,7 +60,7 @@ export default function InsightsPage() {
     title: article.title,
     value: `insight-${index}`,
     content: (
-      <div className="rounded-3xl border border-dcg-lightBlue/20 bg-white p-6 shadow-xl">
+      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl">
         <h2 className="text-xl font-medium text-dcg-ink">
           {article.title}
         </h2>
@@ -69,7 +69,7 @@ export default function InsightsPage() {
           {article.highlights.map((item) => (
             <div
               key={item}
-              className="rounded-2xl border border-dcg-lightBlue/10 bg-dcg-sand/70 p-4 text-base text-dcg-slate"
+              className="rounded-2xl border border-slate-200 bg-dcg-sand/70 p-4 text-base text-dcg-slate"
             >
               {item}
             </div>
@@ -114,8 +114,8 @@ export default function InsightsPage() {
           <Tabs
             tabs={insightTabs}
             containerClassName="gap-2 flex-wrap"
-            tabClassName="border border-dcg-lightBlue/20 bg-white/80 px-4 py-2 text-sm font-medium text-dcg-ink"
-            activeTabClassName="bg-dcg-lightBlue/15 border-dcg-lightBlue/40"
+            tabClassName="border border-slate-200 bg-white/80 px-4 py-2 text-sm font-medium text-dcg-ink"
+            activeTabClassName="bg-dcg-blue/15 border-dcg-blue/40"
             contentClassName="mt-10"
           />
         </div>
@@ -137,7 +137,7 @@ export default function InsightsPage() {
                 key={agent}
                 className="flex items-start gap-2 rounded-2xl bg-white p-4 shadow-sm"
               >
-                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-dcg-lightGreen" />
+                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-slate-400" />
                 <p className="text-base text-dcg-slate">{agent}</p>
               </div>
             ))}
@@ -167,7 +167,7 @@ export default function InsightsPage() {
                   "How do you lay the path for an AI-first future?",
                 ].map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-dcg-lightGreen" />
+                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-slate-400" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -188,7 +188,7 @@ export default function InsightsPage() {
                   "Research & Development",
                 ].map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-dcg-lightBlue" />
+                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-slate-400" />
                     <span>{item}</span>
                   </li>
                 ))}

@@ -27,11 +27,11 @@ const AiCompaniesVideo = () => {
 
         <p className="text-lg text-dcg-slate">
           Yet these leaders achieve{" "}
-          <Highlighter action="box" color="#009ACA" isView>
+          <Highlighter action="box" color="#94A3B8" isView>
             5× higher revenue growth
           </Highlighter>{" "}
           and
-          <Highlighter action="underline" color="#00CACA" isView>
+          <Highlighter action="underline" color="#94A3B8" isView>
             3× greater cost reductions
           </Highlighter>{" "}
           than their peers.

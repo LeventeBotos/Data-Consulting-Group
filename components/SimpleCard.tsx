@@ -17,7 +17,7 @@ type SimpleCardProps = {
 const stretched =
   "text-left outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-offset-2";
 
-/** Plain bordered card used for the solution and service lists on /services. */
+/** Plain bordered card used for the service list on /services. */
 export default function SimpleCard({
   title,
   description,
@@ -25,7 +25,7 @@ export default function SimpleCard({
 }: SimpleCardProps) {
   return (
     <Card
-      className="relative h-full shadow-none transition-colors hover:bg-zinc-50"
+      className="relative h-full shadow-none transition-colors hover:border-slate-400"
     >
       <CardHeader className="space-y-2">
         <CardTitle className="text-xl font-medium leading-snug tracking-normal text-dcg-ink">

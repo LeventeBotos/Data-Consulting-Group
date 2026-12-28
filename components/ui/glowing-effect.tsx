@@ -124,7 +124,7 @@ const GlowingEffect = memo(
             "pointer-events-none absolute -inset-px hidden rounded-[inherit] border opacity-0 transition-opacity",
             glow && "opacity-100",
             variant === "white" && "border-white",
-            variant === "dcg" && "border-dcg-lightBlue",
+            variant === "dcg" && "border-slate-400",
             disabled && "!block"
           )}
         />
@@ -146,7 +146,7 @@ const GlowingEffect = memo(
         var(--black) calc(25% / var(--repeating-conic-gradient-times))
       )`
                   : variant === "dcg"
-                  ? "#009ACA"
+                  ? "#94A3B8"
                   : `radial-gradient(circle, #dd7bbb 10%, #dd7bbb00 20%),
       radial-gradient(circle at 40% 40%, #d79f1e 5%, #d79f1e00 15%),
       radial-gradient(circle at 60% 60%, #5a922c 10%, #5a922c00 20%), 

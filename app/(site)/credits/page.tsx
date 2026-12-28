@@ -25,7 +25,7 @@ export default function CreditsPage() {
                 href={credit.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-dcg-lightBlue hover:underline"
+                className="font-medium text-dcg-blue hover:underline"
               >
                 {credit.sourceName}
               </a>
@@ -37,7 +37,7 @@ export default function CreditsPage() {
                   href={credit.licenseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-dcg-lightBlue hover:underline"
+                  className="font-medium text-dcg-blue hover:underline"
                 >
                   {credit.license}
                 </a>

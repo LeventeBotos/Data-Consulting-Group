@@ -96,7 +96,7 @@ const GridItem = ({ icon, title, description }: GridItemProps) => {
         />
         <div className="border-0.75 relative flex h-full flex-col overflow-hidden rounded-xl p-3 sm:p-6 xl:p-5">
           <div className="relative flex flex-1 flex-col gap-4 sm:gap-6">
-            <div className="w-fit rounded-lg border border-gray-600 p-2">
+            <div className="w-fit rounded-lg border border-slate-200 p-2">
               {icon}
             </div>
             <div className="space-y-2 sm:space-y-3">

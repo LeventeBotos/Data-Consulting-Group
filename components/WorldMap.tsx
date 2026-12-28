@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND_BLUE } from "@/lib/brand";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
@@ -37,7 +38,7 @@ interface MapProps {
   lineColor?: string;
 }
 
-export function WorldMap({ dots = [], lineColor = "#009ACA" }: MapProps) {
+export function WorldMap({ dots = [], lineColor = BRAND_BLUE }: MapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true });
   const mapWidth = MAP_WIDTH;

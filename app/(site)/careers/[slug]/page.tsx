@@ -116,7 +116,7 @@ export default async function JobPage({ params }: Params) {
       {job.responsibilities.length > 0 ? (
         <section className="space-y-3">
           <h2 className="text-xl font-medium text-dcg-ink">What you will do</h2>
-          <ul className="list-disc space-y-2 pl-5 text-dcg-slate">
+          <ul className="list-disc space-y-2 pl-5 text-dcg-slate marker:text-slate-400">
             {job.responsibilities.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -127,7 +127,7 @@ export default async function JobPage({ params }: Params) {
       {job.requirements.length > 0 ? (
         <section className="space-y-3">
           <h2 className="text-xl font-medium text-dcg-ink">What we are looking for</h2>
-          <ul className="list-disc space-y-2 pl-5 text-dcg-slate">
+          <ul className="list-disc space-y-2 pl-5 text-dcg-slate marker:text-slate-400">
             {job.requirements.map((item) => (
               <li key={item}>{item}</li>
             ))}

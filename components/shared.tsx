@@ -13,11 +13,11 @@ export function StatRow({
   badge?: string;
 }) {
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-dcg-lightBlue/15 bg-white px-3 py-2.5 shadow-sm">
+    <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-3 py-2.5 shadow-sm">
       <div className="text-sm text-dcg-slate">{label}</div>
       <div className="flex items-center gap-2">
         {badge && (
-          <span className="rounded-full border border-dcg-lightBlue/30 bg-dcg-lightGreen/15 px-2 py-0.5 text-sm font-medium text-dcg-blue">
+          <span className="rounded-full border border-slate-200 bg-dcg-blue/15 px-2 py-0.5 text-sm font-medium text-dcg-blue">
             {badge}
           </span>
         )}
@@ -29,7 +29,7 @@ export function StatRow({
 
 export function ValueCard({ title, body }: { title: string; body: string }) {
   return (
-    <div className="flex flex-col gap-3 rounded-3xl border border-dcg-lightBlue/20 bg-white p-5 shadow-md">
+    <div className="flex flex-col gap-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-md">
       <h3 className="text-base font-medium text-dcg-ink">{title}</h3>
       <p className="text-base text-dcg-slate">{body}</p>
     </div>
@@ -38,7 +38,7 @@ export function ValueCard({ title, body }: { title: string; body: string }) {
 
 export function QuestionCard({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col justify-between rounded-3xl border border-dcg-lightBlue/20 bg-white p-5 shadow-md">
+    <div className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-5 shadow-md">
       <p className="text-base font-medium text-dcg-ink">
         {children}
       </p>
@@ -58,7 +58,7 @@ export function PlatformCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col justify-between rounded-3xl border border-dcg-lightBlue/25 bg-gradient-to-br from-white via-white to-dcg-sand p-5 shadow-md transition hover:-translate-y-0.5 hover:border-dcg-lightBlue/60 hover:shadow-lg"
+      className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-white to-dcg-sand p-5 shadow-md transition hover:-translate-y-0.5 hover:border-dcg-blue/60 hover:shadow-lg"
     >
       <div>
         <h3 className="text-base font-medium text-dcg-ink">
@@ -86,7 +86,7 @@ export function StatCard({
 }) {
   return (
     <div
-      className={`flex h-full flex-col gap-2 rounded-3xl border border-dcg-lightBlue/20 bg-white p-5 shadow-md ${className}`}
+      className={`flex h-full flex-col gap-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-md ${className}`}
     >
       <div className="text-sm font-medium text-dcg-slate">
         {label}
@@ -101,7 +101,7 @@ export function StatCard({
 
 export function ServiceCard({ title, body, href }: ServiceCardProps) {
   const card = (
-    <div className="flex h-full flex-col gap-3 rounded-3xl border border-dcg-lightBlue/20 bg-white p-5 shadow-md transition hover:-translate-y-0.5 hover:shadow-lg">
+    <div className="flex h-full flex-col gap-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-md transition hover:-translate-y-0.5 hover:shadow-lg">
       <h3 className="text-base font-medium text-dcg-ink">
         {title}
       </h3>

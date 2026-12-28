@@ -13,7 +13,7 @@ export default function FinalCTASection() {
      
       /> */}
 
-      <div className="rounded-3xl  self-center mx-auto z-10 max-w-7xl border border-dcg-lightBlue/25 bg-white px-6 py-10 shadow-lg md:px-10 md:py-12">
+      <div className="rounded-3xl  self-center mx-auto z-10 max-w-7xl border border-slate-200 bg-white px-6 py-10 shadow-lg md:px-10 md:py-12">
         <div className="grid gap-6 md:grid-cols-[2fr_1fr] md:items-center">
           <div>
             <h2 className="text-2xl font-semibold tracking-tight text-dcg-ink md:text-3xl">

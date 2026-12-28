@@ -1,0 +1,30 @@
+.flow {
+  stroke-dasharray: 3 9;
+  animation: flow 1s linear infinite;
+}
+
+.reveal {
+  animation: reveal 1.6s ease-out;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow,
+  .reveal {
+    animation: none;
+  }
+}

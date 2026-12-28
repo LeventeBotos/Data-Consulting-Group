@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { services, type ServiceDetail } from "@/lib/services";
-import { platformCards } from "@/lib/platforms";
+import DCGAIPlatformSection from "@/components/DCGAIPlatformSection";
 import SimpleCard from "@/components/SimpleCard";
 import SubpageHero from "@/components/SubpageHero";
 import ContactCtaSection from "@/components/ContactCtaSection";
@@ -184,15 +184,9 @@ export default function ServicesPage() {
             plays to prove value fast. Pick one to see what&apos;s inside.
           </p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {platformCards.map((card) => (
-            <SimpleCard
-              key={card.title}
-              title={card.title}
-              description={card.body}
-              href={card.href}
-            />
-          ))}
+        {/* Same content width as the homepage, so the cards come out the same size. */}
+        <div className="max-w-[78rem]">
+          <DCGAIPlatformSection />
         </div>
       </section>
 
@@ -249,7 +243,7 @@ export default function ServicesPage() {
                       setQuery("");
                     }}
                     aria-label="Change service category"
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-dcg-slate transition hover:border-slate-500 hover:text-dcg-ink"
+                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-dcg-slate transition hover:border-dcg-blue hover:text-dcg-blue"
                   >
                     Change category
                   </button>
@@ -261,7 +255,7 @@ export default function ServicesPage() {
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder={`Search ${categoryMeta[activeCategory].label} services`}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-dcg-slate shadow-sm outline-none ring-0 transition focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-dcg-slate shadow-sm outline-none ring-0 transition focus:border-dcg-blue focus:ring-2 focus:ring-dcg-blue/20"
                   />
                 </label>
               </div>

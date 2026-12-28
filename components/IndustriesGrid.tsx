@@ -77,7 +77,7 @@ export default function IndustriesGrid() {
   return (
     <section className="container px-4 md:px-6 py-16 md:py-20 space-y-10">
       <div className="max-w-3xl space-y-3">
-        <p className="text-sm font-semibold text-dcg-darkGreen uppercase tracking-[0.2em]">
+        <p className="text-sm font-semibold text-dcg-blue uppercase tracking-[0.2em]">
           Industries we serve
         </p>
         <h2 className="text-3xl md:text-4xl font-bold text-dcg-ink">
@@ -90,7 +90,7 @@ export default function IndustriesGrid() {
         </p>
       </div>
 
-      <div className="space-y-8 divide-y divide-dcg-lightBlue/10">
+      <div className="space-y-8 divide-y divide-slate-200">
         {industries.map((industry) => (
           <div
             key={industry.title}
@@ -110,7 +110,7 @@ export default function IndustriesGrid() {
             <ul className="mt-4 grid gap-3 text-sm text-dcg-ink md:mt-0 md:grid-cols-2">
               {industry.bullets.map((bullet) => (
                 <li key={bullet} className="flex gap-2">
-                  <span className="mt-1 h-1.5 w-1.5 rounded-full bg-dcg-lightBlue" />
+                  <span className="mt-1 h-1.5 w-1.5 rounded-full bg-slate-400" />
                   <span>{bullet}</span>
                 </li>
               ))}

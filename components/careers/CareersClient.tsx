@@ -231,7 +231,7 @@ export default function CareersClient({
     }
   };
 
-  const inputClassName = "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-dcg-ink shadow-sm transition focus:border-dcg-lightBlue focus:outline-none focus:ring-2 focus:ring-dcg-lightBlue/25";
+  const inputClassName = "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-dcg-ink shadow-sm transition focus:border-dcg-blue focus:outline-none focus:ring-2 focus:ring-dcg-blue/25";
 
   return (
     <div className="flex flex-col bg-white">
@@ -299,7 +299,7 @@ export default function CareersClient({
                     type="button"
                     onClick={() => setActiveCategory(null)}
                     aria-label="Change role category"
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-dcg-slate transition hover:border-slate-500 hover:text-dcg-ink"
+                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-dcg-slate transition hover:border-dcg-blue hover:text-dcg-blue"
                   >
                     Change category
                   </button>

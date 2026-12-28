@@ -178,7 +178,7 @@ export default function IndustriesPage() {
                 <li key={industry.key}>
                   <a
                     href={`#${industry.key}`}
-                    className="text-dcg-slate transition-colors hover:text-dcg-ink"
+                    className="text-dcg-slate transition-colors hover:text-dcg-blue"
                   >
                     {industry.title}
                   </a>
@@ -199,12 +199,12 @@ export default function IndustriesPage() {
               </p>
             </div>
 
-            <div className="border-y border-dcg-lightBlue/20">
+            <div className="border-y border-slate-200">
               {industries.map((industry) => (
                 <article
                   id={industry.key}
                   key={industry.key}
-                  className="scroll-mt-28 border-b border-dcg-lightBlue/20 py-8 last:border-b-0 md:py-10"
+                  className="scroll-mt-28 border-b border-slate-200 py-8 last:border-b-0 md:py-10"
                 >
                   <div className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
                     <div className="space-y-3">
@@ -216,7 +216,7 @@ export default function IndustriesPage() {
                       </p>
                       <Link
                         href={industry.href}
-                        className="inline-flex text-sm font-medium text-dcg-blue hover:text-dcg-lightBlue"
+                        className="inline-flex text-sm font-medium text-dcg-blue hover:underline"
                       >
                         View related projects
                       </Link>
@@ -261,11 +261,11 @@ export default function IndustriesPage() {
             </h2>
           </div>
 
-          <div className="border-y border-dcg-lightBlue/20">
+          <div className="border-y border-slate-200">
             {operatingModel.map((stage, index) => (
               <div
                 key={stage.title}
-                className="grid gap-4 border-b border-dcg-lightBlue/20 py-6 last:border-b-0 md:grid-cols-[220px_1fr]"
+                className="grid gap-4 border-b border-slate-200 py-6 last:border-b-0 md:grid-cols-[220px_1fr]"
               >
                 <p className="text-base font-medium text-dcg-ink">
                   {stage.title}

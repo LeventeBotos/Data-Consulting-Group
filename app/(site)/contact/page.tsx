@@ -1,7 +1,8 @@
 "use client";
 
+import { BRAND_BLUE } from "@/lib/brand";
 import dynamic from "next/dynamic";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TurnstileWidget, { turnstileSiteKey, type TurnstileHandle } from "@/components/TurnstileWidget";
@@ -15,9 +16,8 @@ const World = dynamic(
   () => import("@/components/ui/globe").then((m) => m.World),
   {
     ssr: false,
-    loading: () => (
-      <div className="h-full w-full rounded-[2rem] border border-white/10 bg-white/5" />
-    ),
+    // Nothing to show: the globe zooms in from the distance once it is ready.
+    loading: () => null,
   },
 );
 
@@ -264,6 +264,8 @@ export default function ContactPage() {
   const contactStartedRef = useRef(false);
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
   const [shouldRenderGlobe, setShouldRenderGlobe] = useState(false);
+  const [isGlobeReady, setIsGlobeReady] = useState(false);
+  const handleGlobeReady = useCallback(() => setIsGlobeReady(true), []);
   const statusTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const globeSectionRef = useRef<HTMLDivElement>(null);
   const countryDropdownRef = useRef<HTMLDivElement>(null);
@@ -451,7 +453,7 @@ export default function ContactPage() {
         : statusDetail;
 
   const inputClassName =
-    "w-full bg-transparent border border-white/10 rounded-2xl px-4 py-3 text-sm text-white shadow-sm transition focus:border-dcg-lightBlue focus:outline-none focus:ring-2 focus:ring-dcg-lightBlue/20";
+    "w-full bg-transparent border border-white/10 rounded-2xl px-4 py-3 text-sm text-white shadow-sm transition focus:border-dcg-blue focus:outline-none focus:ring-2 focus:ring-dcg-blue/20";
 
   const textareaClassName = `${inputClassName} min-h-[140px]`;
 
@@ -560,16 +562,16 @@ export default function ContactPage() {
       pointSize: 3.2,
       globeColor: "#050B16",
       showAtmosphere: true,
-      atmosphereColor: "#60A5FA",
+      atmosphereColor: BRAND_BLUE,
       atmosphereAltitude: 0.12,
       emissive: "#050B16",
       emissiveIntensity: 0.12,
       shininess: 0.85,
       polygonColor: "rgba(255,255,255,0.75)",
-      ambientLight: "rgba(96,165,250,0.28)",
+      ambientLight: "rgba(0,154,202,0.28)",
       directionalLeftLight: "rgba(255,255,255,0.32)",
       directionalTopLight: "rgba(255,255,255,0.18)",
-      pointLight: "rgba(96,165,250,0.35)",
+      pointLight: "rgba(0,154,202,0.35)",
       arcTime: 1100,
       arcLength: 0.9,
       rings: 1,
@@ -879,7 +881,7 @@ export default function ContactPage() {
                                         </span>
                                       </span>
                                       {isSelected ? (
-                                        <Check className="h-4 w-4 shrink-0 text-dcg-lightBlue" />
+                                        <Check className="h-4 w-4 shrink-0 text-dcg-blue" />
                                       ) : null}
                                     </button>
                                   );
@@ -997,15 +999,21 @@ export default function ContactPage() {
             aria-label="Global delivery coverage"
           >
             <div className="relative h-[36rem]">
-              <div className="absolute inset-0">
-                {shouldRenderGlobe ? (
-                  <World
-                    data={globeArcs as any}
-                    globeConfig={globeConfig as any}
-                  />
-                ) : (
-                  <div className="h-full w-full rounded-[2rem] border border-white/10 bg-white/5" />
-                )}
+              <div className="absolute inset-0 overflow-hidden">
+                <div
+                  className={cn(
+                    "absolute inset-0 [transition:transform_2400ms_cubic-bezier(0.22,1,0.36,1),opacity_700ms_ease-out] motion-reduce:[transition:none]",
+                    isGlobeReady ? "scale-100 opacity-100" : "scale-[0.08] opacity-0",
+                  )}
+                >
+                  {shouldRenderGlobe ? (
+                    <World
+                      data={globeArcs as any}
+                      globeConfig={globeConfig as any}
+                      onReady={handleGlobeReady}
+                    />
+                  ) : null}
+                </div>
               </div>
             </div>
           </aside>

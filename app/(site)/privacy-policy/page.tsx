@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
               us at{" "}
               <a
                 href="mailto:info@dataconsulting-group.com"
-                className="font-medium text-dcg-lightBlue hover:underline"
+                className="font-medium text-dcg-blue hover:underline"
               >
                 info@dataconsulting-group.com
               </a>
@@ -89,7 +89,7 @@ export default function PrivacyPolicyPage() {
               For more detail, see our{" "}
               <Link
                 href="/cookie-policy"
-                className="font-medium text-dcg-lightBlue hover:underline"
+                className="font-medium text-dcg-blue hover:underline"
               >
                 Cookie Policy
               </Link>
@@ -160,7 +160,7 @@ export default function PrivacyPolicyPage() {
               at{" "}
               <a
                 href="mailto:info@dataconsulting-group.com"
-                className="font-medium text-dcg-lightBlue hover:underline"
+                className="font-medium text-dcg-blue hover:underline"
               >
                 info@dataconsulting-group.com
               </a>

@@ -1,3 +1,4 @@
+import { BRAND_BLUE } from "@/lib/brand";
 import React from "react";
 import { TextHoverEffect } from "./ui/text-hover-effect";
 import { HeroHighlight } from "./ui/hero-highlight";
@@ -15,11 +16,11 @@ const AiCompanies = () => {
 
         <p className="opacity-70 space-y-3 text-lg md:text-2xl leading-relaxed">
           Yet these leaders achieve{" "}
-          <Highlighter action="box" color="#009ACA" isView>
+          <Highlighter action="box" color={BRAND_BLUE} isView>
             5× higher revenue growth
           </Highlighter>{" "}
           and
-          <Highlighter action="underline" color="#00CACA" isView>
+          <Highlighter action="underline" color={BRAND_BLUE} isView>
             3× greater cost reductions
           </Highlighter>{" "}
           than their peers.

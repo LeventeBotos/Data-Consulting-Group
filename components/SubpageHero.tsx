@@ -45,7 +45,10 @@ const SubpageHero = ({
       className={cn(
         `relative bg-black overflow-hidden ${
           nobottom ? "border-b-0" : "border-b border-white/10"
-        } pb-14 pt-28 md:pb-16 md:pt-32`,
+        } flex items-center pb-14 pt-28 md:pb-16 md:pt-32`,
+        // One height per screen size, set by the longest hero copy. It is a
+        // min-height so text can never be cut off on very narrow screens.
+        "min-h-[640px] max-[389px]:min-h-[688px] sm:min-h-[480px] md:min-h-[520px]",
         className,
       )}
     >
@@ -53,15 +56,18 @@ const SubpageHero = ({
       <DottedGlowBackground
         className={cn(
           "pointer-events-none absolute inset-0 z-[3]",
-          "mask-radial-to-90% mask-radial-at-center",
+          // Without a bottom edge the hero runs into the page, so the dots fade out.
+          nobottom
+            ? "[mask-image:linear-gradient(to_bottom,black_25%,transparent_95%)]"
+            : "mask-radial-to-90% mask-radial-at-center",
         )}
-        opacity={0.15}
+        opacity={0.26}
         gap={12}
         radius={1.6}
         colorLightVar="--color-neutral-500"
         glowColorLightVar="--color-neutral-600"
         colorDarkVar="--color-neutral-500"
-        glowColorDarkVar="--color-sky-800"
+        glowColorDarkVar="--color-neutral-500"
         backgroundOpacity={0}
         speedMin={0.25}
         speedMax={1.4}

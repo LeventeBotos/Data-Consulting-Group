@@ -1,0 +1,161 @@
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 24px 0 28px;
+  overflow: hidden;
+  border-radius: 6px;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: transparent;
+  transition:
+    color 200ms ease-out,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The full gradient, then back again, so it can flow without a seam. */
+.button::before,
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: linear-gradient(100deg, var(--b1), var(--b2), var(--b1));
+  background-size: 200% 100%;
+  animation: flow 5s ease-in-out infinite alternate;
+}
+
+/* Outline: the gradient with its middle cut out. */
+.button::before {
+  content: "";
+  padding: 2px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Fill: spreads from where the cursor comes in, drains to where it leaves. */
+.fill {
+  z-index: -2;
+  clip-path: circle(0% at var(--from-x, 50%) var(--from-y, 50%));
+  transition: clip-path 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button:active,
+.button:focus-visible {
+  color: var(--on-gradient);
+}
+
+.button:active .fill,
+.button:focus-visible .fill {
+  clip-path: circle(150% at var(--from-x, 50%) var(--from-y, 50%));
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 3px;
+}
+
+/* A soft light that follows the cursor, set from GradientButton.tsx. */
+.light {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--button-light), transparent);
+  opacity: 0;
+  transform: translate(var(--x, 50%), var(--y, 22px));
+  transition: opacity 240ms ease-out;
+}
+
+/* Two arrows in a small window: one leaves as the other arrives. */
+.arrows {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+}
+
+.arrows svg {
+  position: absolute;
+  inset: 0;
+  width: 16px;
+  height: 16px;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrows svg:first-child {
+  transform: translateX(-130%);
+}
+
+.button:focus-visible .arrows svg:first-child {
+  transform: none;
+}
+
+.button:focus-visible .arrows svg:last-child {
+  transform: translateX(130%);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    color: var(--on-gradient);
+  }
+
+  .button:hover .fill {
+    clip-path: circle(150% at var(--from-x, 50%) var(--from-y, 50%));
+  }
+
+  .button:hover .light {
+    opacity: 1;
+  }
+
+  .button:hover .arrows svg:first-child {
+    transform: none;
+  }
+
+  .button:hover .arrows svg:last-child {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes flow {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button::before,
+  .fill {
+    animation: none;
+  }
+
+  .button,
+  .fill,
+  .arrows svg,
+  .light {
+    transition: none;
+  }
+}

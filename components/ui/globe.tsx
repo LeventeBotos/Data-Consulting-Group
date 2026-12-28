@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { Color, Scene, Fog, PerspectiveCamera, Vector3 } from "three";
 import ThreeGlobe from "three-globe";
-import { useThree, Canvas, extend } from "@react-three/fiber";
+import { useFrame, useThree, Canvas, extend } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import countries from "../../app/data/globe.json";
 
@@ -20,6 +20,12 @@ extend({ ThreeGlobe: ThreeGlobe });
 const RING_PROPAGATION_SPEED = 3;
 const aspect = 1.2;
 const cameraZ = 300;
+// Measure layout size, so a CSS scale on a parent doesn't shrink the canvas.
+const CANVAS_RESIZE = {
+  offsetSize: true,
+  scroll: true,
+  debounce: { scroll: 50, resize: 0 },
+};
 
 type Position = {
   order: number;
@@ -60,14 +66,18 @@ export type GlobeConfig = {
 interface WorldProps {
   globeConfig: GlobeConfig;
   data: Position[];
+  /** Fires once, after the finished globe (land, arcs, atmosphere) is on screen. */
+  onReady?: () => void;
 }
 
 let numbersOfRings = [0];
 
-export function Globe({ globeConfig, data }: WorldProps) {
+export function Globe({ globeConfig, data, onReady }: WorldProps) {
   const globeRef = useRef<ThreeGlobe | null>(null);
   const groupRef = useRef<THREE.Group>(null);
   const [isInitialized, setIsInitialized] = useState(false);
+  const isBuiltRef = useRef(false);
+  const framesSinceBuiltRef = useRef(0);
 
   const defaultProps = {
     pointSize: 1,
@@ -89,7 +99,7 @@ export function Globe({ globeConfig, data }: WorldProps) {
   // Initialize globe only once
   useEffect(() => {
     if (!globeRef.current && groupRef.current) {
-      globeRef.current = new ThreeGlobe();
+      globeRef.current = new ThreeGlobe({ animateIn: false });
       (groupRef.current as any).add(globeRef.current);
       setIsInitialized(true);
     }
@@ -204,6 +214,26 @@ export function Globe({ globeConfig, data }: WorldProps) {
     defaultProps.maxRings,
   ]);
 
+  // three-globe builds its geometry in a ~1ms debounce after the setters above,
+  // blocking the main thread, so this later timer only fires once that is done.
+  useEffect(() => {
+    if (!isInitialized || !data) return;
+
+    const timer = setTimeout(() => {
+      isBuiltRef.current = true;
+    }, 50);
+
+    return () => clearTimeout(timer);
+  }, [isInitialized, data]);
+
+  // The first frames after the build upload buffers and compile shaders;
+  // report ready only after they have been drawn.
+  useFrame(() => {
+    if (!isBuiltRef.current || framesSinceBuiltRef.current > 3) return;
+    framesSinceBuiltRef.current += 1;
+    if (framesSinceBuiltRef.current === 3) onReady?.();
+  });
+
   // Handle rings animation with cleanup
   useEffect(() => {
     if (!globeRef.current || !isInitialized || !data) return;
@@ -250,10 +280,19 @@ export function WebGLRendererConfig() {
 
 export function World(props: WorldProps) {
   const { globeConfig } = props;
-  const scene = new Scene();
-  scene.fog = new Fog(0xffffff, 400, 2000);
+  // Created once, so parent re-renders don't hand the canvas a new scene.
+  const [scene] = useState(() => {
+    const s = new Scene();
+    s.fog = new Fog(0xffffff, 400, 2000);
+    return s;
+  });
+  const [camera] = useState(() => new PerspectiveCamera(50, aspect, 180, 1800));
   return (
-    <Canvas scene={scene} camera={new PerspectiveCamera(50, aspect, 180, 1800)}>
+    <Canvas
+      scene={scene}
+      camera={camera}
+      resize={CANVAS_RESIZE}
+    >
       <WebGLRendererConfig />
       <ambientLight color={globeConfig.ambientLight} intensity={0.6} />
       <directionalLight

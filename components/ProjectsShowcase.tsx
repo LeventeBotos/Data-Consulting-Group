@@ -36,7 +36,7 @@ export default function ProjectsShowcase() {
   return (
     <section className="container space-y-10 px-4 py-16 md:px-6 md:py-20">
       <div className="flex flex-col gap-3">
-        <p className="text-sm font-semibold text-dcg-darkGreen uppercase tracking-[0.2em]">
+        <p className="text-sm font-semibold text-dcg-blue uppercase tracking-[0.2em]">
           Featured Projects
         </p>
         <h2 className="text-3xl md:text-4xl font-bold text-dcg-ink">
@@ -52,7 +52,7 @@ export default function ProjectsShowcase() {
         {projects.map((project, index) => (
           <BentoGridItem
             key={project.title}
-            className={`overflow-hidden border border-dcg-blue/10 bg-white/95 p-6 shadow-lg transition-shadow hover:shadow-xl ${
+            className={`overflow-hidden border border-slate-200 bg-white/95 p-6 shadow-lg transition-shadow hover:shadow-xl ${
               index === 0 ? "md:col-span-2" : ""
             }`}
             title={<span className="text-dcg-ink">{project.title}</span>}
@@ -73,7 +73,7 @@ export default function ProjectsShowcase() {
               </div>
             }
             header={
-              <div className="flex items-center justify-between rounded-2xl bg-gradient-to-br from-dcg-lightBlue/10 via-white to-dcg-lightGreen/10 p-5">
+              <div className="flex items-center justify-between rounded-2xl bg-gradient-to-br from-dcg-blue/10 via-white to-dcg-blue/10 p-5">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-dcg-slate">
                   Case study
                 </span>
@@ -82,7 +82,7 @@ export default function ProjectsShowcase() {
                 </span>
               </div>
             }
-            icon={<div className="h-2 w-2 rounded-full bg-dcg-lightGreen" />}
+            icon={<div className="h-2 w-2 rounded-full bg-slate-400" />}
           />
         ))}
       </BentoGrid>
@@ -92,7 +92,7 @@ export default function ProjectsShowcase() {
         </Button>
         {/* <a
           href="/insights"
-          className="inline-flex items-center rounded-full border border-dcg-blue/20 bg-white px-5 py-3 text-sm font-semibold text-dcg-blue shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
+          className="inline-flex items-center rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-dcg-blue shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
         >
           Explore the Insights Library
         </a> */}

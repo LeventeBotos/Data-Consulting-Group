@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-zinc-900 text-zinc-50 hover:bg-zinc-900/90",
+          "bg-dcg-blue text-white hover:brightness-90",
         secondary:
           "border border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-100",
         // The same two buttons for dark sections.
