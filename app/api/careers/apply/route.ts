@@ -97,7 +97,11 @@ export async function POST(request: Request) {
 
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Please complete all required fields correctly.", requestId },
+      {
+        error: "Please complete all required fields correctly.",
+        fields: [...new Set(parsed.error.issues.map((issue) => String(issue.path[0] ?? "cv")))],
+        requestId,
+      },
       { status: 400 },
     );
   }

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import JobViewTracker from "@/components/careers/JobViewTracker";
 import { getPublishedJob } from "@/lib/jobs/server";
-import { categoryMeta, type PublicJob } from "@/lib/jobs/types";
+import { ABOUT_DCG, categoryMeta, type PublicJob } from "@/lib/jobs/types";
 import { getSiteUrl, siteConfig } from "@/lib/site";
 
 export const runtime = "edge";
@@ -40,10 +40,11 @@ const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 function jobPostingJsonLd(job: PublicJob, url: string) {
   const origin = getSiteUrl()?.toString().replace(/\/$/, "") ?? siteConfig.defaultSiteUrl.replace(/\/$/, "");
   const description = [
+    `<p>${esc(ABOUT_DCG)}</p>`,
     job.summary ? `<p>${esc(job.summary)}</p>` : "",
     job.responsibilities.length ? `<p><strong>What you will do</strong></p><ul>${job.responsibilities.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : "",
     job.requirements.length ? `<p><strong>What we are looking for</strong></p><ul>${job.requirements.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : "",
-  ].join("") || `<p>${esc(job.title)}</p>`;
+  ].join("");
   const employmentType = EMPLOYMENT.find(([re]) => re.test(job.employmentType))?.[1];
   const hasSalary = job.salaryMin != null || job.salaryMax != null;
 
@@ -112,6 +113,11 @@ export default async function JobPage({ params }: Params) {
         {job.closesAt ? <p className="text-sm text-dcg-slate">Applications close on {new Date(job.closesAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.</p> : null}
         {job.summary ? <p className="text-lg text-dcg-slate">{job.summary}</p> : null}
       </header>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-medium text-dcg-ink">About DCG</h2>
+        <p className="text-dcg-slate">{ABOUT_DCG}</p>
+      </section>
 
       {job.responsibilities.length > 0 ? (
         <section className="space-y-3">

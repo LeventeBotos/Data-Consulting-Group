@@ -24,6 +24,10 @@ export const categoryMeta: Record<JobCategory, { label: string; description: str
   },
 };
 
+/** Opens every published job description. */
+export const ABOUT_DCG =
+  "Data Consulting Group is a London-based AI, data and cloud consultancy. We help organisations across energy, finance, retail, aviation and logistics move from strategy to production-grade AI.";
+
 export const SALARY_PERIODS = ["YEAR", "MONTH", "HOUR"] as const;
 export type SalaryPeriod = (typeof SALARY_PERIODS)[number];
 
