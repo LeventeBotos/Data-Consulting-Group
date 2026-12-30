@@ -631,9 +631,382 @@ function AuditTrail() {
   );
 }
 
+/* Manufacturing & Production */
+
+/** A block on a track that moves from its old place to a new one. In percent. */
+function Moved({
+  from,
+  to,
+  width,
+  at,
+  strong,
+}: {
+  from: number;
+  to: number;
+  width: number;
+  at: number;
+  strong?: boolean;
+}) {
+  const step = useStep(at, 0.35);
+  const left = useTransform(step, [0, 1], [`${from}%`, `${to}%`]);
+  return (
+    <>
+      {from !== to ? (
+        <span
+          aria-hidden
+          className="absolute inset-y-0 rounded border border-dashed border-slate-400"
+          style={{ left: `${from}%`, width: `${width}%` }}
+        />
+      ) : null}
+      <motion.span
+        aria-hidden
+        className={cn("absolute inset-y-0 rounded", strong ? "bg-[image:var(--gradient)]" : "bg-slate-300")}
+        style={{ left, width: `${width}%` }}
+      />
+    </>
+  );
+}
+
+type Stop = { from: number; to: number; cause?: boolean };
+
+/** Minutes since the shift started at 06:00. A shift is 480 minutes. */
+const lines: { name: string; stops: Stop[] }[] = [
+  { name: "Press", stops: [{ from: 90, to: 105 }] },
+  { name: "Welding", stops: [{ from: 278, to: 298 }] },
+  { name: "Paint", stops: [{ from: 260, to: 298, cause: true }] },
+  { name: "Packing", stops: [{ from: 268, to: 306 }] },
+];
+
+function LineStatus() {
+  return (
+    <div className="flex flex-col">
+      <Heading note="Morning shift">Which line caused the delay?</Heading>
+      <ul className="space-y-4">
+        {lines.map((line, index) => (
+          <li key={line.name} className="grid grid-cols-[4.5rem_1fr] items-center gap-3 sm:grid-cols-[6rem_1fr]">
+            <span className="text-base font-medium text-dcg-ink">{line.name}</span>
+            <Wipe at={index * 0.08} span={0.5} className="relative h-9 bg-slate-200">
+              {line.stops.map((stop) => (
+                <span
+                  key={stop.from}
+                  className={cn(
+                    "absolute inset-y-0",
+                    stop.cause ? "bg-[image:var(--gradient)]" : "bg-slate-500",
+                  )}
+                  style={{
+                    left: `${(stop.from / 480) * 100}%`,
+                    width: `${((stop.to - stop.from) / 480) * 100}%`,
+                  }}
+                />
+              ))}
+            </Wipe>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-2 flex justify-between pl-[5.25rem] text-sm tabular-nums text-dcg-slate sm:pl-[6.75rem]">
+        <span>06:00</span>
+        <span>10:00</span>
+        <span>14:00</span>
+      </div>
+      <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-dcg-slate">
+        {[
+          ["Running", "bg-slate-200"],
+          ["Waiting or changeover", "bg-slate-500"],
+          ["Cause", "bg-[image:var(--gradient)]"],
+        ].map(([label, color]) => (
+          <li key={label} className="flex items-center gap-2">
+            <span aria-hidden className={cn("h-3 w-3", color)} />
+            {label}
+          </li>
+        ))}
+      </ul>
+      <Step as="p" at={0.75} y={8} className="mt-5 border-t border-slate-200 pt-4 text-base text-dcg-ink">
+        Paint stopped for 38 minutes. Welding and packing had to wait for it.
+      </Step>
+    </div>
+  );
+}
+
+function FailureForecast() {
+  return (
+    <div className="flex flex-col">
+      <Heading note="Vibration">Gearbox on press 2</Heading>
+      <div className="relative h-64">
+        <svg aria-hidden viewBox="0 0 500 240" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" fill="none">
+          {[120, 180, 239].map((y) => (
+            <path key={y} d={`M0 ${y}H500`} vectorEffect="non-scaling-stroke" className="stroke-slate-200" />
+          ))}
+          <path d="M0 60H500" vectorEffect="non-scaling-stroke" strokeWidth={1.5} className="stroke-dcg-ink" />
+        </svg>
+        <Wipe at={0} span={0.75} className="absolute inset-0">
+          <svg
+            role="img"
+            aria-label="Example chart: vibration rises slowly and is expected to pass the limit within four days"
+            viewBox="0 0 500 240"
+            preserveAspectRatio="none"
+            className="h-full w-full"
+            fill="none"
+          >
+            <SvgGradient id="failure" x1={325} x2={500} />
+            <path
+              d="M0 206 L20 200 L40 208 L60 198 L80 204 L100 195 L120 202 L140 192 L160 197 L180 186 L200 192 L220 179 L240 183 L260 169 L280 172 L300 157 L325 152"
+              vectorEffect="non-scaling-stroke"
+              strokeWidth={2}
+              strokeLinejoin="round"
+              className="stroke-slate-500"
+            />
+            <path
+              d="M325 152 C380 130 425 92 500 14"
+              vectorEffect="non-scaling-stroke"
+              strokeWidth={2.5}
+              strokeDasharray="7 5"
+              stroke="url(#failure)"
+            />
+          </svg>
+        </Wipe>
+        <p className="absolute left-0 top-[25%] -translate-y-full pb-1 text-sm text-dcg-ink">Safe limit</p>
+        <Line vertical at={0.7} className="absolute bottom-0 left-[78%] top-[52%] w-px bg-dcg-ink" />
+        <Step at={0.8} y={8} className="absolute bottom-1 right-[22%] pr-3 text-right">
+          <p className="text-base font-medium text-dcg-ink">Service booked</p>
+          <p className="text-sm text-dcg-slate">Thursday, between two orders</p>
+        </Step>
+      </div>
+      <div className="relative mt-3 h-5 text-sm text-dcg-slate">
+        <span className="absolute left-0">8 days ago</span>
+        <span className="absolute left-[65%] -translate-x-1/2">Today</span>
+        <span className="absolute right-0">In 4 days</span>
+      </div>
+    </div>
+  );
+}
+
+const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+
+/** Places are days from Monday. Together the orders fill one line for a week. */
+const orders = [
+  { name: "Brackets", due: "Due Tuesday", from: 0, to: 0, days: 1 },
+  { name: "Pump housings", due: "Due Friday", from: 1, to: 3, days: 2, late: true },
+  { name: "Valve covers", due: "Due Thursday", from: 3, to: 1, days: 1 },
+  { name: "Flanges", due: "Due Friday", from: 4, to: 2, days: 1 },
+];
+
+function Replan() {
+  return (
+    <div className="flex flex-col">
+      <Heading note="Line 3, this week">Castings arrive two days late</Heading>
+      <div className="grid grid-cols-[6.5rem_1fr] gap-x-3 sm:grid-cols-[8rem_1fr]">
+        <div className="col-start-2 grid grid-cols-5 pb-2 text-sm text-dcg-slate">
+          {weekdays.map((day) => (
+            <span key={day}>{day}</span>
+          ))}
+        </div>
+      </div>
+      <ul>
+        {orders.map((order, index) => (
+          <li
+            key={order.name}
+            className="grid grid-cols-[6.5rem_1fr] items-center gap-x-3 border-t border-slate-200 py-2 sm:grid-cols-[8rem_1fr]"
+          >
+            <div>
+              <p className="text-sm font-medium text-dcg-ink sm:text-base">{order.name}</p>
+              <p className="text-sm text-dcg-slate">{order.due}</p>
+            </div>
+            <div className="relative h-8">
+              <Moved
+                from={order.from * 20}
+                to={order.to * 20}
+                width={order.days * 20}
+                at={order.late ? 0.2 : 0.3 + index * 0.05}
+                strong={order.late}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <Step as="p" at={0.8} y={8} className="border-t border-slate-200 pt-4 text-base text-dcg-ink">
+        Pump housings move to Thursday. Every order still ships on time.
+      </Step>
+    </div>
+  );
+}
+
+/* DCG Energy */
+
+function DayAhead() {
+  const demand = "M0 176 C50 190 80 186 115 150 S180 100 235 104 S330 84 385 48 S460 92 500 140";
+  const supply = "M0 196 C60 200 100 192 140 150 S215 62 260 62 S340 118 385 172 S460 196 500 192";
+  return (
+    <div className="flex flex-col">
+      <Heading note="Megawatts">Tomorrow, hour by hour</Heading>
+      <div className="relative h-60">
+        <svg aria-hidden viewBox="0 0 500 240" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+          {[60, 120, 180, 239].map((y) => (
+            <path key={y} d={`M0 ${y}H500`} vectorEffect="non-scaling-stroke" className="stroke-slate-200" />
+          ))}
+        </svg>
+        <Wipe at={0} span={0.65} className="absolute inset-0">
+          <svg
+            role="img"
+            aria-label="Example chart: solar and wind cover demand at midday but fall well below it in the evening"
+            viewBox="0 0 500 240"
+            preserveAspectRatio="none"
+            className="h-full w-full"
+            fill="none"
+          >
+            <SvgGradient id="supply" x1={0} x2={500} />
+            <path d={`${supply} V240 H0Z`} fill="url(#supply)" fillOpacity={0.16} />
+            <path d={supply} vectorEffect="non-scaling-stroke" strokeWidth={2.5} stroke="url(#supply)" />
+            <path d={demand} vectorEffect="non-scaling-stroke" strokeWidth={2} className="stroke-dcg-ink" />
+          </svg>
+        </Wipe>
+        <Step as="p" at={0.55} className="absolute left-[77%] top-[4%] text-sm font-medium text-dcg-ink">
+          Demand
+        </Step>
+        <Step as="p" at={0.45} className="absolute left-[42%] top-[8%] -translate-x-1/2 text-sm text-dcg-slate">
+          Solar and wind
+        </Step>
+        <Line vertical at={0.65} className="absolute left-[77%] top-[21%] h-[50%] w-px bg-dcg-ink" />
+        <Step as="p" at={0.75} className="absolute left-[77%] top-[46%] pl-2 text-base font-medium text-dcg-ink">
+          Gap
+        </Step>
+      </div>
+      <div className="mt-3 flex justify-between text-sm tabular-nums text-dcg-slate">
+        {["00:00", "06:00", "12:00", "18:00", "24:00"].map((time) => (
+          <span key={time}>{time}</span>
+        ))}
+      </div>
+      <Step as="p" at={0.82} y={8} className="mt-4 border-t border-slate-200 pt-4 text-base text-dcg-ink">
+        Charge the battery at midday and use it from 17:00.
+      </Step>
+    </div>
+  );
+}
+
+/** Example price for each hour of a day, as a share of the highest. */
+const prices = [46, 42, 40, 39, 41, 48, 62, 78, 82, 70, 52, 34, 26, 24, 30, 48, 68, 90, 100, 96, 84, 70, 58, 50];
+const CHEAP_FROM = 11;
+const RUN_HOURS = 4;
+const OLD_FROM = 17;
+
+function PriceBar({ price, hour }: { price: number; hour: number }) {
+  const step = useStep(hour * 0.012, 0.25);
+  const cheap = hour >= CHEAP_FROM && hour < CHEAP_FROM + RUN_HOURS;
+  const mix = ((hour - CHEAP_FROM) / (RUN_HOURS - 1)) * 100;
+  return (
+    <span className="flex h-full items-end px-px sm:px-0.5">
+      <motion.span
+        className={cn("block w-full origin-bottom rounded-t-sm", !cheap && "bg-slate-300")}
+        style={{
+          height: `${price}%`,
+          scaleY: step,
+          ...(cheap ? { backgroundColor: `color-mix(in srgb, var(--c2) ${mix}%, var(--c1))` } : null),
+        }}
+      />
+    </span>
+  );
+}
+
+function ShiftLoad() {
+  return (
+    <div className="flex flex-col">
+      <Heading note="Price per hour">When should the cold store cool down?</Heading>
+      <div
+        role="img"
+        aria-label="Example chart: power is cheapest from 11:00 to 15:00 and most expensive from 17:00 to 21:00"
+        className="grid h-40 grid-cols-[repeat(24,minmax(0,1fr))] border-b border-slate-300"
+      >
+        {prices.map((price, hour) => (
+          <PriceBar key={hour} price={price} hour={hour} />
+        ))}
+      </div>
+      <div className="mt-2 flex justify-between text-sm tabular-nums text-dcg-slate">
+        {["00:00", "06:00", "12:00", "18:00", "24:00"].map((time) => (
+          <span key={time}>{time}</span>
+        ))}
+      </div>
+      <p className="mb-2 mt-5 text-base font-medium text-dcg-ink">Cooling</p>
+      <div className="relative h-8 bg-slate-100">
+        <Moved
+          from={(OLD_FROM / 24) * 100}
+          to={(CHEAP_FROM / 24) * 100}
+          width={(RUN_HOURS / 24) * 100}
+          at={0.4}
+          strong
+        />
+      </div>
+      <Step as="p" at={0.8} y={8} className="mt-4 text-base text-dcg-ink">
+        Moved from the evening peak to 11:00. The temperature stays within its limits.
+      </Step>
+    </div>
+  );
+}
+
+const siteDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+/** Share of full load for an hour of a day in an office open on weekdays. */
+const loadAt = (day: number, hour: number) => {
+  const open = hour >= 7 && hour < 19;
+  if (!open) return 0.1;
+  const shoulder = hour === 7 || hour === 18;
+  return (shoulder ? 0.35 : 0.6) + ((day * 3 + hour * 5) % 4) * 0.04;
+};
+
+function SiteWaste() {
+  return (
+    <div className="flex flex-col">
+      <Heading note="Closed at weekends">Energy use in one office, by hour</Heading>
+      <div
+        role="img"
+        aria-label="Example heat map: energy use on Saturday and Sunday is as high as on working days"
+        className="space-y-1"
+      >
+        {siteDays.map((day, row) => {
+          const weekend = row > 4;
+          return (
+            <div key={day} className="grid grid-cols-[2.5rem_1fr] items-center gap-2">
+              <span className={cn("text-sm", weekend ? "font-medium text-dcg-ink" : "text-dcg-slate")}>{day}</span>
+              <Wipe
+                at={weekend ? 0.5 + (row - 5) * 0.08 : row * 0.07}
+                span={0.25}
+                className="grid grid-cols-[repeat(24,minmax(0,1fr))] gap-px sm:gap-0.5"
+              >
+                {Array.from({ length: 24 }, (_, hour) => {
+                  const load = loadAt(row, hour);
+                  const wasted = weekend && load > 0.1;
+                  return (
+                    <span
+                      key={hour}
+                      className={cn("h-7", !wasted && "bg-slate-500")}
+                      style={
+                        wasted
+                          ? { backgroundColor: `color-mix(in srgb, var(--c2) ${((hour - 7) / 11) * 100}%, var(--c1))` }
+                          : { opacity: load }
+                      }
+                    />
+                  );
+                })}
+              </Wipe>
+            </div>
+          );
+        })}
+      </div>
+      <div className="mt-2 flex justify-between pl-12 text-sm tabular-nums text-dcg-slate">
+        {["00:00", "12:00", "24:00"].map((time) => (
+          <span key={time}>{time}</span>
+        ))}
+      </div>
+      <Step as="p" at={0.8} y={8} className="mt-4 border-t border-slate-200 pt-4 text-base text-dcg-ink">
+        Ventilation runs all weekend in an empty building. Its timer needs changing.
+      </Step>
+    </div>
+  );
+}
+
 export const outcomeVisuals: Record<string, ComponentType[]> = {
   "personalization-ai": [UnifiedProfile, NextAction, Experiment],
   "conversational-analytics-commerce": [SellingThread, Topics, Handoff],
   "dcg-360-salesforce-assessment": [DataQuality, Friction, Readiness],
   "smart-banking-ai": [ClientView, NextMoves, AuditTrail],
+  "manufacturing-production": [LineStatus, FailureForecast, Replan],
+  "dcg-energy": [DayAhead, ShiftLoad, SiteWaste],
 };

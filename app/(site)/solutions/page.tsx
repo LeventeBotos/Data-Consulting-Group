@@ -47,13 +47,11 @@ export default function SolutionsIndexPage() {
       />
 
       <section className="dcg-section pb-16">
-        <BentoGrid className="mx-0 grid-cols-1 md:auto-rows-[minmax(16rem,auto)] md:grid-cols-2 lg:grid-cols-4">
-          {platformCards.map((card, index) => (
+        <BentoGrid className="mx-0 grid-cols-1 md:auto-rows-[minmax(16rem,auto)] md:grid-cols-2 lg:grid-cols-3">
+          {platformCards.map((card) => (
             <BentoGridItem
               key={card.href}
-              className={`overflow-hidden border border-slate-200 bg-white/95 shadow-lg ${
-                index === 0 ? "md:col-span-2" : ""
-              }`}
+              className="overflow-hidden border border-slate-200 bg-white/95 shadow-lg"
               title={<span className="text-dcg-ink">{card.title}</span>}
               description={
                 <div className="space-y-3">

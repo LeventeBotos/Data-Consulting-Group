@@ -19,7 +19,7 @@ import { platformCards } from "@/lib/platforms";
 export default function DCGAIPlatformSection() {
   return (
     <section className="w-full ">
-      <div className="mx-auto grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {platformCards.map((card) => (
           <PlatformCanvasCard key={card.title} {...card} />
         ))}

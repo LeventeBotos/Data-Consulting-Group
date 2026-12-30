@@ -369,6 +369,166 @@ export const platforms: PlatformDefinition[] = [
       "Manual overrides and supervision flags",
     ],
   },
+  {
+    slug: "manufacturing-production",
+    title: "Manufacturing & Production",
+    cardBody:
+      "Connect machines, orders and quality data to cut unplanned stops, catch defects early and keep production on plan.",
+    gradient: {
+      start: "#FF7A00",
+      end: "#B3261E",
+    },
+    hero: {
+      headline: "Manufacturing & Production",
+      description:
+        "Connect machines, orders, and quality data in one place, so plant teams can cut unplanned stops, catch defects early, and keep production on plan.",
+      kicker: "DCG AI PLATFORM",
+      partnerNote:
+        "For plant managers, maintenance, and planning teams who want answers from the data their machines already produce.",
+    },
+    stats: [],
+    outcomes: [
+      {
+        title: "See every line as it runs",
+        description:
+          "Machine states, orders, and stops on one timeline, so the team can tell the line that caused a delay from the ones that waited for it.",
+      },
+      {
+        title: "Service machines before they fail",
+        description:
+          "Sensor trends show when a part is likely to reach its limit, and maintenance is booked while there is still time to choose the moment.",
+      },
+      {
+        title: "Plans that keep up with the floor",
+        description:
+          "When material is late or a machine is down, the schedule is worked out again around due dates and real capacity.",
+      },
+    ],
+    capabilities: [
+      {
+        title: "Connected plant data",
+        points: [
+          "Machine, sensor, MES, and ERP data in one model",
+          "Shared definitions for downtime, scrap, and OEE across sites",
+          "Edge collection that keeps working when the network drops",
+        ],
+      },
+      {
+        title: "Maintenance & quality",
+        points: [
+          "Failure forecasts for critical equipment, with the reasons shown",
+          "Camera and sensor checks that flag defects at the station",
+          "Traceability from a finished part back to batch, machine, and shift",
+        ],
+      },
+      {
+        title: "Planning & shop floor",
+        points: [
+          "Scheduling that respects capacity, changeovers, and material",
+          "Shift handover summaries written from the day's events",
+          "Work instructions and past fixes searchable by operators",
+        ],
+      },
+    ],
+    launches: [
+      "Live downtime view for one line, with causes agreed by the shift team",
+      "Failure forecast for the machine that stops production most often",
+      "Visual inspection at one station, checked against your own inspectors",
+      "Daily schedule proposal that planners can accept, change, or reject",
+    ],
+    enablers: [
+      "Start small: one line and one problem first, then a repeatable rollout to other lines and sites",
+      "Safety: models advise, and people keep control of machines and set points",
+      "Integration: we work with the PLCs, historians, MES, and ERP you already run",
+      "Change: operators and maintenance crews help design the screens they will use",
+    ],
+    signals: [
+      "Overall equipment effectiveness (OEE)",
+      "Unplanned downtime by cause",
+      "Scrap and rework rate",
+      "Orders delivered on time",
+    ],
+  },
+  {
+    slug: "dcg-energy",
+    title: "DCG Energy",
+    cardBody:
+      "Forecast demand and generation, move flexible load to cheaper hours and find wasted energy across every site.",
+    gradient: {
+      start: "#12A150",
+      end: "#F2C200",
+    },
+    hero: {
+      headline: "DCG Energy",
+      description:
+        "Forecast demand and generation, move flexible load to cheaper and cleaner hours, and find wasted energy across every site you run.",
+      kicker: "DCG AI PLATFORM",
+      partnerNote:
+        "For energy producers, suppliers, and large consumers who need to plan ahead and act on what their meters show.",
+    },
+    stats: [],
+    outcomes: [
+      {
+        title: "Know tomorrow's gap today",
+        description:
+          "Demand, solar, and wind forecast hour by hour, so a shortfall can be covered before it becomes expensive.",
+      },
+      {
+        title: "Use power when it costs less",
+        description:
+          "Cooling, charging, and pumping move to cheaper hours, inside the limits your operations team sets.",
+      },
+      {
+        title: "Find waste across every site",
+        description:
+          "Meter data is compared with opening hours and weather, so equipment that runs for no reason stands out.",
+      },
+    ],
+    capabilities: [
+      {
+        title: "Forecasting",
+        points: [
+          "Hourly demand forecasts by site, region, or customer group",
+          "Solar and wind output based on weather and asset data",
+          "Confidence ranges, so traders and planners can judge the risk",
+        ],
+      },
+      {
+        title: "Flexibility & assets",
+        points: [
+          "Schedules for batteries, charging, cooling, and other flexible load",
+          "Early warnings for transformers, turbines, and inverters",
+          "Price and grid limits built into every recommendation",
+        ],
+      },
+      {
+        title: "Metering & reporting",
+        points: [
+          "Smart meter, SCADA, and invoice data checked and joined",
+          "Alerts for unusual use, with the likely cause",
+          "Energy and emissions figures traceable to the source reading",
+        ],
+      },
+    ],
+    launches: [
+      "Day-ahead demand forecast for one region or site, compared with your current one",
+      "Night and weekend waste check across your largest buildings",
+      "Battery or charging schedule tested in simulation before it goes live",
+      "Emissions report that links every figure to its meter",
+    ],
+    enablers: [
+      "Control: operators approve new schedules, and can always override them",
+      "Security: operational systems stay separate, and data flows one way by default",
+      "Measurement: every forecast is scored against what actually happened",
+      "Change: training for energy managers, traders, and site teams",
+    ],
+    signals: [
+      "Forecast error by hour",
+      "Energy cost per unit or square metre",
+      "Peak demand and load moved",
+      "Carbon intensity of the energy used",
+    ],
+  },
 ];
 
 export const platformBySlug: Record<string, PlatformDefinition> = platforms.reduce(
