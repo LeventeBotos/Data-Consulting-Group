@@ -7,8 +7,8 @@ const successStories = [
     company: "Shell",
     logo: "/shell.png",
     industry: "Energy",
-    result: "40% improvement in production forecasting accuracy",
-    impact: "£12M+ annual cost savings",
+    result: "Improved production forecast and accuracy",
+    impact: "Annual cost savings",
 
     delay: 0.1,
   },
@@ -16,15 +16,15 @@ const successStories = [
     company: "British Airways",
     industry: "Aviation",
     logo: "/ba.png",
-    result: "60% reduction in fraud detection time",
-    impact: "Enhanced customer security",
+    result: "Flight optimisation and reduction in delays",
+    impact: "Improved customer satisfaction",
 
     delay: 0.2,
   },
   {
     company: "Infosys",
     industry: "Manufacturing",
-    result: "35% increase in supply chain efficiency",
+    result: "Upturn in client delivery, satisfaction and supply chain efficiency",
     impact: "Faster time-to-market",
 
     logo: "/infosys.png",
